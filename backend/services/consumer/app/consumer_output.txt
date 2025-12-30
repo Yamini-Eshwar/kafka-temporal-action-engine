@@ -1,0 +1,2451 @@
+
+**********KAFKA CONSUMER TEST - NO TEMPORAL/DB****************
+
+{"bootstrap_servers": "localhost:9092", "group_id": "test-consumer-group", "topics": ["actions.pending"], "event": "simple_consumer_initialized", "timestamp": "2025-12-23T12:23:41.238102Z", "level": "info"}
+
+======================================================================
+KAFKA CONSUMER STARTED - Listening for messages...
+======================================================================
+
+Topics: ['actions.pending']
+Bootstrap servers: localhost:9092
+
+Press Ctrl+C to stop
+
+----------------------------------------------------------------------
+
+MESSAGE #1 RECEIVED
+   Action ID: 196bb579-b139-4156-a03f-ee5381ab42b3
+   Action Type: WELCOME_LETTER
+   Target System: lob
+   Partition: 0
+   Offset: 0
+   Idempotency Key: 705254d7a6d1ff16...
+   Action Data:
+       • loan_id: 123
+       • email: abcy@gmail.com
+
+{"action_id": "196bb579-b139-4156-a03f-ee5381ab42b3", "action_type": "WELCOME_LETTER", "partition": 0, "offset": 0, "event": "message_consumed", "timestamp": "2025-12-23T12:23:41.440278Z", "level": "info"}
+MESSAGE #2 RECEIVED
+   Action ID: 2a928f57-0238-4da4-9431-87c22df99568
+   Action Type: WELCOME_LETTER
+   Target System: lob
+   Partition: 0
+   Offset: 1
+   Idempotency Key: 705254d7a6d1ff16...
+   Action Data:
+       • loan_id: 123
+       • email: abcy@gmail.com
+
+{"action_id": "2a928f57-0238-4da4-9431-87c22df99568", "action_type": "WELCOME_LETTER", "partition": 0, "offset": 1, "event": "message_consumed", "timestamp": "2025-12-23T12:23:44.887677Z", "level": "info"}
+MESSAGE #3 RECEIVED
+   Action ID: 8934676e-4234-43b3-9c90-2f0250a4c01f
+   Action Type: WELCOME_LETTER
+   Target System: lob
+   Partition: 0
+   Offset: 2
+   Idempotency Key: 705254d7a6d1ff16...
+   Action Data:
+       • loan_id: 123
+       • email: abcy@gmail.com
+
+{"action_id": "8934676e-4234-43b3-9c90-2f0250a4c01f", "action_type": "WELCOME_LETTER", "partition": 0, "offset": 2, "event": "message_consumed", "timestamp": "2025-12-23T12:25:09.993679Z", "level": "info"}
+MESSAGE #4 RECEIVED
+   Action ID: 1f0192ef-da01-4c85-ae45-3d0a0b1afacf
+   Action Type: WELCOME_LETTER
+   Target System: lob
+   Partition: 0
+   Offset: 3
+   Idempotency Key: 705254d7a6d1ff16...
+   Action Data:
+       • loan_id: 123
+       • email: abcy@gmail.com
+
+{"action_id": "1f0192ef-da01-4c85-ae45-3d0a0b1afacf", "action_type": "WELCOME_LETTER", "partition": 0, "offset": 3, "event": "message_consumed", "timestamp": "2025-12-23T12:28:12.480694Z", "level": "info"}
+MESSAGE #5 RECEIVED
+   Action ID: 0787828d-2ada-4512-9a20-dcbc66b8d0ff
+   Action Type: WELCOME_LETTER
+   Target System: lob
+   Partition: 0
+   Offset: 4
+   Idempotency Key: 705254d7a6d1ff16...
+   Action Data:
+       • loan_id: 123
+       • email: abcy@gmail.com
+
+{"action_id": "0787828d-2ada-4512-9a20-dcbc66b8d0ff", "action_type": "WELCOME_LETTER", "partition": 0, "offset": 4, "event": "message_consumed", "timestamp": "2025-12-23T12:30:35.692543Z", "level": "info"}
+MESSAGE #6 RECEIVED
+   Action ID: 4b061d53-54a2-474e-b167-c64726526752
+   Action Type: WELCOME_LETTER
+   Target System: lob
+   Partition: 0
+   Offset: 5
+   Idempotency Key: 705254d7a6d1ff16...
+   Action Data:
+       • loan_id: 123
+       • email: abcy@gmail.com
+
+{"action_id": "4b061d53-54a2-474e-b167-c64726526752", "action_type": "WELCOME_LETTER", "partition": 0, "offset": 5, "event": "message_consumed", "timestamp": "2025-12-23T12:31:40.055729Z", "level": "info"}
+MESSAGE #7 RECEIVED
+   Action ID: 7221c678-aced-4eb6-934f-8f7265ea0f64
+   Action Type: WELCOME_LETTER
+   Target System: lob
+   Partition: 0
+   Offset: 6
+   Idempotency Key: 705254d7a6d1ff16...
+   Action Data:
+       • loan_id: 123
+       • email: abcy@gmail.com
+
+{"action_id": "7221c678-aced-4eb6-934f-8f7265ea0f64", "action_type": "WELCOME_LETTER", "partition": 0, "offset": 6, "event": "message_consumed", "timestamp": "2025-12-23T12:54:57.978748Z", "level": "info"}
+MESSAGE #8 RECEIVED
+   Action ID: 5b29115b-2a10-4785-bbf0-0ad66851a8dd
+   Action Type: WELCOME_LETTER
+   Target System: lob
+   Partition: 0
+   Offset: 7
+   Idempotency Key: 705254d7a6d1ff16...
+   Action Data:
+       • loan_id: 123
+       • email: abcy@gmail.com
+
+{"action_id": "5b29115b-2a10-4785-bbf0-0ad66851a8dd", "action_type": "WELCOME_LETTER", "partition": 0, "offset": 7, "event": "message_consumed", "timestamp": "2025-12-23T13:30:05.934918Z", "level": "info"}
+%5|1766504449.374|REQTMOUT|test-consumer-group-consumer#consumer-1| [thrd:localhost:9092/1]: localhost:9092/1: Timed out FetchRequest in flight (after 5448264ms, timeout #0)
+%4|1766504449.378|REQTMOUT|test-consumer-group-consumer#consumer-1| [thrd:localhost:9092/1]: localhost:9092/1: Timed out 1 in-flight, 0 retry-queued, 0 out-queue, 0 partially-sent requests
+%4|1766504449.381|SESSTMOUT|test-consumer-group-consumer#consumer-1| [thrd:main]: Consumer group session timed out (in join-state steady) after 5448616 ms without a successful response from the group coordinator (broker 1, last error was Success): revoking assignment and rejoining group
+%5|1766505407.773|REQTMOUT|test-consumer-group-consumer#consumer-1| [thrd:GroupCoordinator]: GroupCoordinator/1: Timed out JoinGroupRequest in flight (after 958124ms, timeout #0)
+%4|1766505407.773|REQTMOUT|test-consumer-group-consumer#consumer-1| [thrd:GroupCoordinator]: GroupCoordinator/1: Timed out 1 in-flight, 0 retry-queued, 0 out-queue, 0 partially-sent requests
+%5|1766529392.417|REQTMOUT|test-consumer-group-consumer#consumer-1| [thrd:GroupCoordinator]: GroupCoordinator/1: Timed out JoinGroupRequest in flight (after 23984542ms, timeout #0)
+%4|1766529392.417|REQTMOUT|test-consumer-group-consumer#consumer-1| [thrd:GroupCoordinator]: GroupCoordinator/1: Timed out 1 in-flight, 0 retry-queued, 0 out-queue, 0 partially-sent requests
+%5|1766550823.908|REQTMOUT|test-consumer-group-consumer#consumer-1| [thrd:localhost:9092/1]: localhost:9092/1: Timed out FetchRequest in flight (after 21433772ms, timeout #0)
+%4|1766550823.908|REQTMOUT|test-consumer-group-consumer#consumer-1| [thrd:localhost:9092/1]: localhost:9092/1: Timed out 1 in-flight, 0 retry-queued, 0 out-queue, 0 partially-sent requests
+%4|1766550823.908|SESSTMOUT|test-consumer-group-consumer#consumer-1| [thrd:main]: Consumer group session timed out (in join-state steady) after 21434284 ms without a successful response from the group coordinator (broker 1, last error was Success): revoking assignment and rejoining group
+%5|1766555184.712|REQTMOUT|test-consumer-group-consumer#consumer-1| [thrd:localhost:9092/1]: localhost:9092/1: Timed out FetchRequest in flight (after 655940ms, timeout #0)
+%4|1766555184.712|REQTMOUT|test-consumer-group-consumer#consumer-1| [thrd:localhost:9092/1]: localhost:9092/1: Timed out 1 in-flight, 0 retry-queued, 0 out-queue, 0 partially-sent requests
+%4|1766555184.713|SESSTMOUT|test-consumer-group-consumer#consumer-1| [thrd:main]: Consumer group session timed out (in join-state steady) after 656834 ms without a successful response from the group coordinator (broker 1, last error was Success): revoking assignment and rejoining group
+%5|1766557346.715|REQTMOUT|test-consumer-group-consumer#consumer-1| [thrd:GroupCoordinator]: GroupCoordinator/1: Timed out JoinGroupRequest in flight (after 2161954ms, timeout #0)
+%4|1766557346.715|REQTMOUT|test-consumer-group-consumer#consumer-1| [thrd:GroupCoordinator]: GroupCoordinator/1: Timed out 1 in-flight, 0 retry-queued, 0 out-queue, 0 partially-sent requests
+%5|1766558570.098|REQTMOUT|test-consumer-group-consumer#consumer-1| [thrd:GroupCoordinator]: GroupCoordinator/1: Timed out JoinGroupRequest in flight (after 1223202ms, timeout #0)
+%4|1766558570.098|REQTMOUT|test-consumer-group-consumer#consumer-1| [thrd:GroupCoordinator]: GroupCoordinator/1: Timed out 1 in-flight, 0 retry-queued, 0 out-queue, 0 partially-sent requests
+MESSAGE #9 RECEIVED
+   Action ID: 96ac8c5b-98ee-4292-9f55-2d1d78807e7a
+   Action Type: WELCOME_LETTER
+   Target System: lob
+   Partition: 0
+   Offset: 8
+   Idempotency Key: 705254d7a6d1ff16...
+   Action Data:
+       • loan_id: 123
+       • email: abcy@gmail.com
+
+{"action_id": "96ac8c5b-98ee-4292-9f55-2d1d78807e7a", "action_type": "WELCOME_LETTER", "partition": 0, "offset": 8, "event": "message_consumed", "timestamp": "2025-12-24T06:51:53.380328Z", "level": "info"}
+%4|1766560692.895|SESSTMOUT|test-consumer-group-consumer#consumer-1| [thrd:main]: Consumer group session timed out (in join-state steady) after 877958 ms without a successful response from the group coordinator (broker 1, last error was Success): revoking assignment and rejoining group
+MESSAGE #10 RECEIVED
+   Action ID: 4c051862-4a53-4205-ad55-e972e97ed959
+   Action Type: DELINQUENCY_NOTICE
+   Target System: sendgrid
+   Partition: 0
+   Offset: 9
+   Idempotency Key: f985606c22b68010...
+   Action Data:
+       • loan_id: L-999
+       • email: borrower@example.com
+       • days_past_due: 45
+
+{"action_id": "4c051862-4a53-4205-ad55-e972e97ed959", "action_type": "DELINQUENCY_NOTICE", "partition": 0, "offset": 9, "event": "message_consumed", "timestamp": "2025-12-24T07:18:56.400838Z", "level": "info"}
+MESSAGE #11 RECEIVED
+   Action ID: 5c8595da-7eb5-4783-80ee-396632f6ba2c
+   Action Type: WELCOME_LETTER
+   Target System: lob
+   Partition: 0
+   Offset: 10
+   Idempotency Key: 705254d7a6d1ff16...
+   Action Data:
+       • loan_id: 123
+       • email: abcy@gmail.com
+
+{"action_id": "5c8595da-7eb5-4783-80ee-396632f6ba2c", "action_type": "WELCOME_LETTER", "partition": 0, "offset": 10, "event": "message_consumed", "timestamp": "2025-12-24T07:49:15.317002Z", "level": "info"}
+MESSAGE #12 RECEIVED
+   Action ID: 65903bcb-a891-43fe-b12c-4092881a4aa6
+   Action Type: NOTICE_LETTER
+   Target System: twilio
+   Partition: 0
+   Offset: 11
+   Idempotency Key: 310d0ec1bb3f8fc4...
+   Action Data:
+       • loan_id: 421
+       • email: defy@gmail.com
+
+{"action_id": "65903bcb-a891-43fe-b12c-4092881a4aa6", "action_type": "NOTICE_LETTER", "partition": 0, "offset": 11, "event": "message_consumed", "timestamp": "2025-12-24T07:50:25.361960Z", "level": "info"}
+%4|1766572057.535|SESSTMOUT|test-consumer-group-consumer#consumer-1| [thrd:main]: Consumer group session timed out (in join-state steady) after 818355 ms without a successful response from the group coordinator (broker 1, last error was Success): revoking assignment and rejoining group
+%5|1766572057.536|REQTMOUT|test-consumer-group-consumer#consumer-1| [thrd:localhost:9092/1]: localhost:9092/1: Timed out FetchRequest in flight (after 816556ms, timeout #0)
+%4|1766572057.536|REQTMOUT|test-consumer-group-consumer#consumer-1| [thrd:localhost:9092/1]: localhost:9092/1: Timed out 1 in-flight, 0 retry-queued, 0 out-queue, 0 partially-sent requests
+%5|1766580431.017|REQTMOUT|test-consumer-group-consumer#consumer-1| [thrd:localhost:9092/1]: localhost:9092/1: Timed out FetchRequest in flight (after 1205836ms, timeout #0)
+%4|1766580431.017|REQTMOUT|test-consumer-group-consumer#consumer-1| [thrd:localhost:9092/1]: localhost:9092/1: Timed out 1 in-flight, 0 retry-queued, 0 out-queue, 0 partially-sent requests
+%4|1766580431.020|SESSTMOUT|test-consumer-group-consumer#consumer-1| [thrd:main]: Consumer group session timed out (in join-state steady) after 1206698 ms without a successful response from the group coordinator (broker 1, last error was Success): revoking assignment and rejoining group
+%4|1766592405.999|SESSTMOUT|test-consumer-group-consumer#consumer-1| [thrd:main]: Consumer group session timed out (in join-state steady) after 6956338 ms without a successful response from the group coordinator (broker 1, last error was Success): revoking assignment and rejoining group
+%5|1766592406.000|REQTMOUT|test-consumer-group-consumer#consumer-1| [thrd:localhost:9092/1]: localhost:9092/1: Timed out FetchRequest in flight (after 6953771ms, timeout #0)
+%4|1766592406.000|REQTMOUT|test-consumer-group-consumer#consumer-1| [thrd:localhost:9092/1]: localhost:9092/1: Timed out 1 in-flight, 0 retry-queued, 0 out-queue, 0 partially-sent requests
+%5|1766593003.124|REQTMOUT|test-consumer-group-consumer#consumer-1| [thrd:GroupCoordinator]: GroupCoordinator/1: Timed out JoinGroupRequest in flight (after 596087ms, timeout #0)
+%4|1766593003.173|REQTMOUT|test-consumer-group-consumer#consumer-1| [thrd:GroupCoordinator]: GroupCoordinator/1: Timed out 1 in-flight, 0 retry-queued, 0 out-queue, 0 partially-sent requests
+%5|1766617479.843|REQTMOUT|test-consumer-group-consumer#consumer-1| [thrd:GroupCoordinator]: GroupCoordinator/1: Timed out JoinGroupRequest in flight (after 24476371ms, timeout #0)
+%4|1766617479.843|REQTMOUT|test-consumer-group-consumer#consumer-1| [thrd:GroupCoordinator]: GroupCoordinator/1: Timed out 1 in-flight, 0 retry-queued, 0 out-queue, 0 partially-sent requests
+%5|1766637474.045|REQTMOUT|test-consumer-group-consumer#consumer-1| [thrd:GroupCoordinator]: GroupCoordinator/1: Timed out JoinGroupRequest in flight (after 20002328ms, timeout #0)
+%4|1766637474.045|REQTMOUT|test-consumer-group-consumer#consumer-1| [thrd:GroupCoordinator]: GroupCoordinator/1: Timed out 1 in-flight, 0 retry-queued, 0 out-queue, 0 partially-sent requests
+%4|1766639057.624|SESSTMOUT|test-consumer-group-consumer#consumer-1| [thrd:main]: Consumer group session timed out (in join-state steady) after 58420 ms without a successful response from the group coordinator (broker 1, last error was Success): revoking assignment and rejoining group
+%4|1766639830.874|SESSTMOUT|test-consumer-group-consumer#consumer-1| [thrd:main]: Consumer group session timed out (in join-state steady) after 360197 ms without a successful response from the group coordinator (broker 1, last error was Success): revoking assignment and rejoining group
+%5|1766639830.912|REQTMOUT|test-consumer-group-consumer#consumer-1| [thrd:localhost:9092/1]: localhost:9092/1: Timed out FetchRequest in flight (after 358571ms, timeout #0)
+%4|1766639830.912|REQTMOUT|test-consumer-group-consumer#consumer-1| [thrd:localhost:9092/1]: localhost:9092/1: Timed out 1 in-flight, 0 retry-queued, 0 out-queue, 0 partially-sent requests
+%5|1766642781.695|REQTMOUT|test-consumer-group-consumer#consumer-1| [thrd:GroupCoordinator]: GroupCoordinator/1: Timed out JoinGroupRequest in flight (after 2950748ms, timeout #0)
+%4|1766642781.695|REQTMOUT|test-consumer-group-consumer#consumer-1| [thrd:GroupCoordinator]: GroupCoordinator/1: Timed out 1 in-flight, 0 retry-queued, 0 out-queue, 0 partially-sent requests
+%5|1766653011.554|REQTMOUT|test-consumer-group-consumer#consumer-1| [thrd:GroupCoordinator]: GroupCoordinator/1: Timed out JoinGroupRequest in flight (after 10229754ms, timeout #0)
+%4|1766653011.554|REQTMOUT|test-consumer-group-consumer#consumer-1| [thrd:GroupCoordinator]: GroupCoordinator/1: Timed out 1 in-flight, 0 retry-queued, 0 out-queue, 0 partially-sent requests
+%4|1766653315.728|SESSTMOUT|test-consumer-group-consumer#consumer-1| [thrd:main]: Consumer group session timed out (in join-state steady) after 264036 ms without a successful response from the group coordinator (broker 1, last error was Success): revoking assignment and rejoining group
+%5|1766653315.766|REQTMOUT|test-consumer-group-consumer#consumer-1| [thrd:localhost:9092/1]: localhost:9092/1: Timed out FetchRequest in flight (after 264036ms, timeout #0)
+%4|1766653315.766|REQTMOUT|test-consumer-group-consumer#consumer-1| [thrd:localhost:9092/1]: localhost:9092/1: Timed out 1 in-flight, 0 retry-queued, 0 out-queue, 0 partially-sent requests
+%5|1766655238.685|REQTMOUT|test-consumer-group-consumer#consumer-1| [thrd:GroupCoordinator]: GroupCoordinator/1: Timed out JoinGroupRequest in flight (after 1922547ms, timeout #0)
+%4|1766655238.685|REQTMOUT|test-consumer-group-consumer#consumer-1| [thrd:GroupCoordinator]: GroupCoordinator/1: Timed out 1 in-flight, 0 retry-queued, 0 out-queue, 0 partially-sent requests
+%5|1766655704.021|REQTMOUT|test-consumer-group-consumer#consumer-1| [thrd:GroupCoordinator]: GroupCoordinator/1: Timed out JoinGroupRequest in flight (after 465296ms, timeout #0)
+%4|1766655704.021|REQTMOUT|test-consumer-group-consumer#consumer-1| [thrd:GroupCoordinator]: GroupCoordinator/1: Timed out 1 in-flight, 0 retry-queued, 0 out-queue, 0 partially-sent requests
+%5|1766671900.706|REQTMOUT|test-consumer-group-consumer#consumer-1| [thrd:GroupCoordinator]: GroupCoordinator/1: Timed out JoinGroupRequest in flight (after 16196637ms, timeout #0)
+%4|1766671900.706|REQTMOUT|test-consumer-group-consumer#consumer-1| [thrd:GroupCoordinator]: GroupCoordinator/1: Timed out 1 in-flight, 0 retry-queued, 0 out-queue, 0 partially-sent requests
+%5|1766723400.538|REQTMOUT|test-consumer-group-consumer#consumer-1| [thrd:GroupCoordinator]: GroupCoordinator/1: Timed out JoinGroupRequest in flight (after 51508922ms, timeout #0)
+%4|1766723400.538|REQTMOUT|test-consumer-group-consumer#consumer-1| [thrd:GroupCoordinator]: GroupCoordinator/1: Timed out 1 in-flight, 0 retry-queued, 0 out-queue, 0 partially-sent requests
+%5|1766725277.397|REQTMOUT|test-consumer-group-consumer#consumer-1| [thrd:localhost:9092/1]: localhost:9092/1: Timed out FetchRequest in flight (after 148339ms, timeout #0)
+%4|1766725277.397|REQTMOUT|test-consumer-group-consumer#consumer-1| [thrd:localhost:9092/1]: localhost:9092/1: Timed out 1 in-flight, 0 retry-queued, 0 out-queue, 0 partially-sent requests
+%5|1766726060.697|REQTMOUT|test-consumer-group-consumer#consumer-1| [thrd:localhost:9092/1]: localhost:9092/1: Timed out FetchRequest in flight (after 778554ms, timeout #0)
+%4|1766726060.697|REQTMOUT|test-consumer-group-consumer#consumer-1| [thrd:localhost:9092/1]: localhost:9092/1: Timed out 1 in-flight, 0 retry-queued, 0 out-queue, 0 partially-sent requests
+%4|1766728783.391|SESSTMOUT|test-consumer-group-consumer#consumer-1| [thrd:main]: Consumer group session timed out (in join-state steady) after 2513667 ms without a successful response from the group coordinator (broker 1, last error was Success): revoking assignment and rejoining group
+%5|1766728783.391|REQTMOUT|test-consumer-group-consumer#consumer-1| [thrd:localhost:9092/1]: localhost:9092/1: Timed out FetchRequest in flight (after 2513335ms, timeout #0)
+%4|1766728783.391|REQTMOUT|test-consumer-group-consumer#consumer-1| [thrd:localhost:9092/1]: localhost:9092/1: Timed out 1 in-flight, 0 retry-queued, 0 out-queue, 0 partially-sent requests
+%5|1766732027.741|REQTMOUT|test-consumer-group-consumer#consumer-1| [thrd:GroupCoordinator]: GroupCoordinator/1: Timed out JoinGroupRequest in flight (after 3243714ms, timeout #0)
+%4|1766732027.742|REQTMOUT|test-consumer-group-consumer#consumer-1| [thrd:GroupCoordinator]: GroupCoordinator/1: Timed out 1 in-flight, 0 retry-queued, 0 out-queue, 0 partially-sent requests
+MESSAGE #13 RECEIVED
+   Action ID: de95419f-e4d0-4ea8-b9a2-35c9dfba1fd4
+   Action Type: NOTICE_LETTER
+   Target System: lob
+   Partition: 0
+   Offset: 12
+   Idempotency Key: 7919ccb4ee1cc485...
+   Action Data:
+       • loan_id: 42
+       • email: degy@gmail.com
+
+{"action_id": "de95419f-e4d0-4ea8-b9a2-35c9dfba1fd4", "action_type": "NOTICE_LETTER", "partition": 0, "offset": 12, "event": "message_consumed", "timestamp": "2025-12-26T08:20:46.080255Z", "level": "info"}
+MESSAGE #14 RECEIVED
+   Action ID: 9b6da52b-309c-43d8-90e2-5d3d4d56600c
+   Action Type: NOTICE_LETTER
+   Target System: lob
+   Partition: 0
+   Offset: 13
+   Idempotency Key: 7919ccb4ee1cc485...
+   Action Data:
+       • loan_id: 42
+       • email: degy@gmail.com
+
+{"action_id": "9b6da52b-309c-43d8-90e2-5d3d4d56600c", "action_type": "NOTICE_LETTER", "partition": 0, "offset": 13, "event": "message_consumed", "timestamp": "2025-12-26T08:31:01.684366Z", "level": "info"}
+MESSAGE #15 RECEIVED
+   Action ID: bec31c72-8dfc-4249-aae1-dfeeb0888448
+   Action Type: DELINQUENT_NOTICE
+   Target System: lob
+   Partition: 0
+   Offset: 14
+   Idempotency Key: 9618dbaad099af8c...
+   Action Data:
+       • loan_id: 100
+       • email: user0@gmail.com
+
+{"action_id": "bec31c72-8dfc-4249-aae1-dfeeb0888448", "action_type": "DELINQUENT_NOTICE", "partition": 0, "offset": 14, "event": "message_consumed", "timestamp": "2025-12-26T09:07:03.082484Z", "level": "info"}
+MESSAGE #16 RECEIVED
+   Action ID: 1b9ad3cc-0eee-457a-bd4b-9d9593ea2218
+   Action Type: DELINQUENT_NOTICE
+   Target System: lob
+   Partition: 0
+   Offset: 15
+   Idempotency Key: db00da5b831dc712...
+   Action Data:
+       • loan_id: 101
+       • email: user1@gmail.com
+
+{"action_id": "1b9ad3cc-0eee-457a-bd4b-9d9593ea2218", "action_type": "DELINQUENT_NOTICE", "partition": 0, "offset": 15, "event": "message_consumed", "timestamp": "2025-12-26T09:07:03.140900Z", "level": "info"}
+MESSAGE #17 RECEIVED
+   Action ID: dae54cf9-d74d-4123-a83c-edcec2192b4a
+   Action Type: DELINQUENT_NOTICE
+   Target System: lob
+   Partition: 0
+   Offset: 16
+   Idempotency Key: c530a543adf09c76...
+   Action Data:
+       • loan_id: 102
+       • email: user2@gmail.com
+
+{"action_id": "dae54cf9-d74d-4123-a83c-edcec2192b4a", "action_type": "DELINQUENT_NOTICE", "partition": 0, "offset": 16, "event": "message_consumed", "timestamp": "2025-12-26T09:07:03.147346Z", "level": "info"}
+MESSAGE #18 RECEIVED
+   Action ID: f335bca3-0464-44a2-a014-bd82c21dcc4e
+   Action Type: DELINQUENT_NOTICE
+   Target System: lob
+   Partition: 0
+   Offset: 17
+   Idempotency Key: 1de8b565ee52eefd...
+   Action Data:
+       • loan_id: 103
+       • email: user3@gmail.com
+
+{"action_id": "f335bca3-0464-44a2-a014-bd82c21dcc4e", "action_type": "DELINQUENT_NOTICE", "partition": 0, "offset": 17, "event": "message_consumed", "timestamp": "2025-12-26T09:07:03.156007Z", "level": "info"}
+MESSAGE #19 RECEIVED
+   Action ID: e83c8282-48ab-4ceb-a84f-180da572569b
+   Action Type: DELINQUENT_NOTICE
+   Target System: lob
+   Partition: 0
+   Offset: 18
+   Idempotency Key: 84f0a0d1fcb90997...
+   Action Data:
+       • loan_id: 104
+       • email: user4@gmail.com
+
+{"action_id": "e83c8282-48ab-4ceb-a84f-180da572569b", "action_type": "DELINQUENT_NOTICE", "partition": 0, "offset": 18, "event": "message_consumed", "timestamp": "2025-12-26T09:07:03.158091Z", "level": "info"}
+MESSAGE #20 RECEIVED
+   Action ID: 1c2094ab-b280-4076-9a09-262f3708d525
+   Action Type: DELINQUENT_NOTICE
+   Target System: lob
+   Partition: 0
+   Offset: 19
+   Idempotency Key: 692e017c20871acb...
+   Action Data:
+       • loan_id: 105
+       • email: user5@gmail.com
+
+{"action_id": "1c2094ab-b280-4076-9a09-262f3708d525", "action_type": "DELINQUENT_NOTICE", "partition": 0, "offset": 19, "event": "message_consumed", "timestamp": "2025-12-26T09:07:03.161652Z", "level": "info"}
+MESSAGE #21 RECEIVED
+   Action ID: e7e9a0ed-43b3-42d4-8070-a2c39c46941e
+   Action Type: DELINQUENT_NOTICE
+   Target System: lob
+   Partition: 0
+   Offset: 20
+   Idempotency Key: b2e3366e59721cb0...
+   Action Data:
+       • loan_id: 106
+       • email: user6@gmail.com
+
+{"action_id": "e7e9a0ed-43b3-42d4-8070-a2c39c46941e", "action_type": "DELINQUENT_NOTICE", "partition": 0, "offset": 20, "event": "message_consumed", "timestamp": "2025-12-26T09:07:03.166201Z", "level": "info"}
+MESSAGE #22 RECEIVED
+   Action ID: fd0e5e17-b19a-47c4-a7dd-9df6840ac550
+   Action Type: DELINQUENT_NOTICE
+   Target System: lob
+   Partition: 0
+   Offset: 21
+   Idempotency Key: 7818b013df211aa4...
+   Action Data:
+       • loan_id: 107
+       • email: user7@gmail.com
+
+{"action_id": "fd0e5e17-b19a-47c4-a7dd-9df6840ac550", "action_type": "DELINQUENT_NOTICE", "partition": 0, "offset": 21, "event": "message_consumed", "timestamp": "2025-12-26T09:07:03.171029Z", "level": "info"}
+MESSAGE #23 RECEIVED
+   Action ID: b071a7f4-c9e8-4b0b-9773-afd360197272
+   Action Type: DELINQUENT_NOTICE
+   Target System: lob
+   Partition: 0
+   Offset: 22
+   Idempotency Key: 00f28bff638f6713...
+   Action Data:
+       • loan_id: 108
+       • email: user8@gmail.com
+
+{"action_id": "b071a7f4-c9e8-4b0b-9773-afd360197272", "action_type": "DELINQUENT_NOTICE", "partition": 0, "offset": 22, "event": "message_consumed", "timestamp": "2025-12-26T09:07:03.175854Z", "level": "info"}
+MESSAGE #24 RECEIVED
+   Action ID: 61789e66-a8b0-4ed1-8232-c078000af4a5
+   Action Type: DELINQUENT_NOTICE
+   Target System: lob
+   Partition: 0
+   Offset: 23
+   Idempotency Key: 0d7e8a9a383ef6e2...
+   Action Data:
+       • loan_id: 109
+       • email: user9@gmail.com
+
+{"action_id": "61789e66-a8b0-4ed1-8232-c078000af4a5", "action_type": "DELINQUENT_NOTICE", "partition": 0, "offset": 23, "event": "message_consumed", "timestamp": "2025-12-26T09:07:03.178191Z", "level": "info"}
+%4|1766743841.949|SESSTMOUT|test-consumer-group-consumer#consumer-1| [thrd:main]: Consumer group session timed out (in join-state steady) after 1422714 ms without a successful response from the group coordinator (broker 1, last error was Success): revoking assignment and rejoining group
+%5|1766743841.949|REQTMOUT|test-consumer-group-consumer#consumer-1| [thrd:localhost:9092/1]: localhost:9092/1: Timed out FetchRequest in flight (after 1421465ms, timeout #0)
+%4|1766743841.949|REQTMOUT|test-consumer-group-consumer#consumer-1| [thrd:localhost:9092/1]: localhost:9092/1: Timed out 1 in-flight, 0 retry-queued, 0 out-queue, 0 partially-sent requests
+%5|1766744204.449|REQTMOUT|test-consumer-group-consumer#consumer-1| [thrd:GroupCoordinator]: GroupCoordinator/1: Timed out JoinGroupRequest in flight (after 361460ms, timeout #0)
+%4|1766744204.449|REQTMOUT|test-consumer-group-consumer#consumer-1| [thrd:GroupCoordinator]: GroupCoordinator/1: Timed out 1 in-flight, 0 retry-queued, 0 out-queue, 0 partially-sent requests
+%5|1766746304.052|PARTCNT|test-consumer-group-consumer#consumer-1| [thrd:main]: Topic actions.pending partition count changed from 1 to 3
+MESSAGE #25 RECEIVED
+   Action ID: 44ca59f1-ea2a-4139-9648-628d6b08d26f
+   Action Type: DELINQUENT_NOTICE
+   Target System: lob
+   Partition: 0
+   Offset: 24
+   Idempotency Key: 9618dbaad099af8c...
+   Action Data:
+       • loan_id: 100
+       • email: user0@gmail.com
+
+{"action_id": "44ca59f1-ea2a-4139-9648-628d6b08d26f", "action_type": "DELINQUENT_NOTICE", "partition": 0, "offset": 24, "event": "message_consumed", "timestamp": "2025-12-26T11:56:32.665259Z", "level": "info"}
+MESSAGE #26 RECEIVED
+   Action ID: f8667f2d-b4de-49d2-b7d0-79732a01cd58
+   Action Type: DELINQUENT_NOTICE
+   Target System: lob
+   Partition: 2
+   Offset: 0
+   Idempotency Key: db00da5b831dc712...
+   Action Data:
+       • loan_id: 101
+       • email: user1@gmail.com
+
+{"action_id": "f8667f2d-b4de-49d2-b7d0-79732a01cd58", "action_type": "DELINQUENT_NOTICE", "partition": 2, "offset": 0, "event": "message_consumed", "timestamp": "2025-12-26T11:56:32.665798Z", "level": "info"}
+MESSAGE #27 RECEIVED
+   Action ID: cd50d637-6245-4056-a24c-c2ca0936137f
+   Action Type: DELINQUENT_NOTICE
+   Target System: lob
+   Partition: 0
+   Offset: 25
+   Idempotency Key: c530a543adf09c76...
+   Action Data:
+       • loan_id: 102
+       • email: user2@gmail.com
+
+{"action_id": "cd50d637-6245-4056-a24c-c2ca0936137f", "action_type": "DELINQUENT_NOTICE", "partition": 0, "offset": 25, "event": "message_consumed", "timestamp": "2025-12-26T11:56:32.671436Z", "level": "info"}
+MESSAGE #28 RECEIVED
+   Action ID: 6a032a21-e080-4997-96f2-18085f974e7a
+   Action Type: DELINQUENT_NOTICE
+   Target System: lob
+   Partition: 0
+   Offset: 26
+   Idempotency Key: 1de8b565ee52eefd...
+   Action Data:
+       • loan_id: 103
+       • email: user3@gmail.com
+
+{"action_id": "6a032a21-e080-4997-96f2-18085f974e7a", "action_type": "DELINQUENT_NOTICE", "partition": 0, "offset": 26, "event": "message_consumed", "timestamp": "2025-12-26T11:56:32.673566Z", "level": "info"}
+MESSAGE #29 RECEIVED
+   Action ID: 41cf85f5-809d-4fb3-987d-79f8834dd063
+   Action Type: DELINQUENT_NOTICE
+   Target System: lob
+   Partition: 0
+   Offset: 27
+   Idempotency Key: 84f0a0d1fcb90997...
+   Action Data:
+       • loan_id: 104
+       • email: user4@gmail.com
+
+{"action_id": "41cf85f5-809d-4fb3-987d-79f8834dd063", "action_type": "DELINQUENT_NOTICE", "partition": 0, "offset": 27, "event": "message_consumed", "timestamp": "2025-12-26T11:56:32.676351Z", "level": "info"}
+MESSAGE #30 RECEIVED
+   Action ID: 1f30a248-1894-499c-b5cd-427bca9768da
+   Action Type: DELINQUENT_NOTICE
+   Target System: lob
+   Partition: 2
+   Offset: 1
+   Idempotency Key: 692e017c20871acb...
+   Action Data:
+       • loan_id: 105
+       • email: user5@gmail.com
+
+{"action_id": "1f30a248-1894-499c-b5cd-427bca9768da", "action_type": "DELINQUENT_NOTICE", "partition": 2, "offset": 1, "event": "message_consumed", "timestamp": "2025-12-26T11:56:32.679257Z", "level": "info"}
+MESSAGE #31 RECEIVED
+   Action ID: 4ba87921-d880-49a7-ac67-7c3eb835aa13
+   Action Type: DELINQUENT_NOTICE
+   Target System: lob
+   Partition: 0
+   Offset: 28
+   Idempotency Key: b2e3366e59721cb0...
+   Action Data:
+       • loan_id: 106
+       • email: user6@gmail.com
+
+{"action_id": "4ba87921-d880-49a7-ac67-7c3eb835aa13", "action_type": "DELINQUENT_NOTICE", "partition": 0, "offset": 28, "event": "message_consumed", "timestamp": "2025-12-26T11:56:32.682520Z", "level": "info"}
+MESSAGE #32 RECEIVED
+   Action ID: 05930a0e-9d7e-4c79-aaff-811d95352a0a
+   Action Type: DELINQUENT_NOTICE
+   Target System: lob
+   Partition: 1
+   Offset: 0
+   Idempotency Key: 7818b013df211aa4...
+   Action Data:
+       • loan_id: 107
+       • email: user7@gmail.com
+
+{"action_id": "05930a0e-9d7e-4c79-aaff-811d95352a0a", "action_type": "DELINQUENT_NOTICE", "partition": 1, "offset": 0, "event": "message_consumed", "timestamp": "2025-12-26T11:56:32.688328Z", "level": "info"}
+MESSAGE #33 RECEIVED
+   Action ID: 3f5515f8-1cd1-46fe-ac38-06463e82c494
+   Action Type: DELINQUENT_NOTICE
+   Target System: lob
+   Partition: 1
+   Offset: 1
+   Idempotency Key: 00f28bff638f6713...
+   Action Data:
+       • loan_id: 108
+       • email: user8@gmail.com
+
+{"action_id": "3f5515f8-1cd1-46fe-ac38-06463e82c494", "action_type": "DELINQUENT_NOTICE", "partition": 1, "offset": 1, "event": "message_consumed", "timestamp": "2025-12-26T11:56:32.691045Z", "level": "info"}
+MESSAGE #34 RECEIVED
+   Action ID: 2d967b1b-67b9-4484-a2d5-398b4596f0fe
+   Action Type: DELINQUENT_NOTICE
+   Target System: lob
+   Partition: 1
+   Offset: 2
+   Idempotency Key: 0d7e8a9a383ef6e2...
+   Action Data:
+       • loan_id: 109
+       • email: user9@gmail.com
+
+{"action_id": "2d967b1b-67b9-4484-a2d5-398b4596f0fe", "action_type": "DELINQUENT_NOTICE", "partition": 1, "offset": 2, "event": "message_consumed", "timestamp": "2025-12-26T11:56:32.693711Z", "level": "info"}
+%4|1766751290.185|SESSTMOUT|test-consumer-group-consumer#consumer-1| [thrd:main]: Consumer group session timed out (in join-state steady) after 334652 ms without a successful response from the group coordinator (broker 1, last error was Success): revoking assignment and rejoining group
+%5|1766751290.186|REQTMOUT|test-consumer-group-consumer#consumer-1| [thrd:localhost:9092/1]: localhost:9092/1: Timed out FetchRequest in flight (after 333022ms, timeout #0)
+%4|1766751290.186|REQTMOUT|test-consumer-group-consumer#consumer-1| [thrd:localhost:9092/1]: localhost:9092/1: Timed out 1 in-flight, 0 retry-queued, 0 out-queue, 0 partially-sent requests
+MESSAGE #35 RECEIVED
+   Action ID: 11a25592-35f0-4bbb-92a7-2e7682147d20
+   Action Type: DELINQUENT_NOTICE
+   Target System: lob
+   Partition: 0
+   Offset: 29
+   Idempotency Key: 9618dbaad099af8c...
+   Action Data:
+       • loan_id: 100
+       • email: user0@gmail.com
+
+{"action_id": "11a25592-35f0-4bbb-92a7-2e7682147d20", "action_type": "DELINQUENT_NOTICE", "partition": 0, "offset": 29, "event": "message_consumed", "timestamp": "2025-12-26T12:41:07.269139Z", "level": "info"}
+MESSAGE #36 RECEIVED
+   Action ID: 2bcb11c0-46a3-4eee-87b7-12a1c4a6c195
+   Action Type: DELINQUENT_NOTICE
+   Target System: lob
+   Partition: 2
+   Offset: 2
+   Idempotency Key: db00da5b831dc712...
+   Action Data:
+       • loan_id: 101
+       • email: user1@gmail.com
+
+{"action_id": "2bcb11c0-46a3-4eee-87b7-12a1c4a6c195", "action_type": "DELINQUENT_NOTICE", "partition": 2, "offset": 2, "event": "message_consumed", "timestamp": "2025-12-26T12:41:07.270231Z", "level": "info"}
+MESSAGE #37 RECEIVED
+   Action ID: 8c13bd50-7551-4add-9240-f870181ba43b
+   Action Type: DELINQUENT_NOTICE
+   Target System: lob
+   Partition: 0
+   Offset: 30
+   Idempotency Key: c530a543adf09c76...
+   Action Data:
+       • loan_id: 102
+       • email: user2@gmail.com
+
+{"action_id": "8c13bd50-7551-4add-9240-f870181ba43b", "action_type": "DELINQUENT_NOTICE", "partition": 0, "offset": 30, "event": "message_consumed", "timestamp": "2025-12-26T12:41:07.274011Z", "level": "info"}
+MESSAGE #38 RECEIVED
+   Action ID: 02346f51-e2d9-4d7e-ad8f-34b8d468ddb8
+   Action Type: DELINQUENT_NOTICE
+   Target System: lob
+   Partition: 0
+   Offset: 31
+   Idempotency Key: 1de8b565ee52eefd...
+   Action Data:
+       • loan_id: 103
+       • email: user3@gmail.com
+
+{"action_id": "02346f51-e2d9-4d7e-ad8f-34b8d468ddb8", "action_type": "DELINQUENT_NOTICE", "partition": 0, "offset": 31, "event": "message_consumed", "timestamp": "2025-12-26T12:41:07.276646Z", "level": "info"}
+MESSAGE #39 RECEIVED
+   Action ID: 8b0ef2cb-5fb0-425a-a895-2b407499b6f8
+   Action Type: DELINQUENT_NOTICE
+   Target System: lob
+   Partition: 0
+   Offset: 32
+   Idempotency Key: 84f0a0d1fcb90997...
+   Action Data:
+       • loan_id: 104
+       • email: user4@gmail.com
+
+{"action_id": "8b0ef2cb-5fb0-425a-a895-2b407499b6f8", "action_type": "DELINQUENT_NOTICE", "partition": 0, "offset": 32, "event": "message_consumed", "timestamp": "2025-12-26T12:41:07.279400Z", "level": "info"}
+MESSAGE #40 RECEIVED
+   Action ID: 1df660c6-88d6-42f0-bac7-b2cd6f464fde
+   Action Type: DELINQUENT_NOTICE
+   Target System: lob
+   Partition: 2
+   Offset: 3
+   Idempotency Key: 692e017c20871acb...
+   Action Data:
+       • loan_id: 105
+       • email: user5@gmail.com
+
+{"action_id": "1df660c6-88d6-42f0-bac7-b2cd6f464fde", "action_type": "DELINQUENT_NOTICE", "partition": 2, "offset": 3, "event": "message_consumed", "timestamp": "2025-12-26T12:41:07.280978Z", "level": "info"}
+MESSAGE #41 RECEIVED
+   Action ID: 938a5f04-32bc-4a6a-9f2a-9a817840ef9b
+   Action Type: DELINQUENT_NOTICE
+   Target System: lob
+   Partition: 0
+   Offset: 33
+   Idempotency Key: b2e3366e59721cb0...
+   Action Data:
+       • loan_id: 106
+       • email: user6@gmail.com
+
+{"action_id": "938a5f04-32bc-4a6a-9f2a-9a817840ef9b", "action_type": "DELINQUENT_NOTICE", "partition": 0, "offset": 33, "event": "message_consumed", "timestamp": "2025-12-26T12:41:07.283074Z", "level": "info"}
+MESSAGE #42 RECEIVED
+   Action ID: d621ee8d-b8d0-4c5d-b90c-3b1dca94a9a2
+   Action Type: DELINQUENT_NOTICE
+   Target System: lob
+   Partition: 1
+   Offset: 3
+   Idempotency Key: 7818b013df211aa4...
+   Action Data:
+       • loan_id: 107
+       • email: user7@gmail.com
+
+{"action_id": "d621ee8d-b8d0-4c5d-b90c-3b1dca94a9a2", "action_type": "DELINQUENT_NOTICE", "partition": 1, "offset": 3, "event": "message_consumed", "timestamp": "2025-12-26T12:41:07.285215Z", "level": "info"}
+MESSAGE #43 RECEIVED
+   Action ID: 3af34113-ea37-4691-b2ba-14a28aad2144
+   Action Type: DELINQUENT_NOTICE
+   Target System: lob
+   Partition: 1
+   Offset: 4
+   Idempotency Key: 00f28bff638f6713...
+   Action Data:
+       • loan_id: 108
+       • email: user8@gmail.com
+
+{"action_id": "3af34113-ea37-4691-b2ba-14a28aad2144", "action_type": "DELINQUENT_NOTICE", "partition": 1, "offset": 4, "event": "message_consumed", "timestamp": "2025-12-26T12:41:07.288244Z", "level": "info"}
+MESSAGE #44 RECEIVED
+   Action ID: 8a0d55eb-4902-4d75-a125-ba8ef80799c8
+   Action Type: DELINQUENT_NOTICE
+   Target System: lob
+   Partition: 1
+   Offset: 5
+   Idempotency Key: 0d7e8a9a383ef6e2...
+   Action Data:
+       • loan_id: 109
+       • email: user9@gmail.com
+
+{"action_id": "8a0d55eb-4902-4d75-a125-ba8ef80799c8", "action_type": "DELINQUENT_NOTICE", "partition": 1, "offset": 5, "event": "message_consumed", "timestamp": "2025-12-26T12:41:07.291749Z", "level": "info"}
+MESSAGE #45 RECEIVED
+   Action ID: b03021fe-4ea7-4c9a-acfa-c42a53c62ea5
+   Action Type: DELINQUENT_NOTICE
+   Target System: lob
+   Partition: 0
+   Offset: 34
+   Idempotency Key: 9618dbaad099af8c...
+   Action Data:
+       • loan_id: 100
+       • email: user0@gmail.com
+
+{"action_id": "b03021fe-4ea7-4c9a-acfa-c42a53c62ea5", "action_type": "DELINQUENT_NOTICE", "partition": 0, "offset": 34, "event": "message_consumed", "timestamp": "2025-12-26T12:41:08.302378Z", "level": "info"}
+MESSAGE #46 RECEIVED
+   Action ID: 3d5ebf4f-f395-4f07-bc6b-ad1c16fcdc86
+   Action Type: DELINQUENT_NOTICE
+   Target System: lob
+   Partition: 2
+   Offset: 4
+   Idempotency Key: db00da5b831dc712...
+   Action Data:
+       • loan_id: 101
+       • email: user1@gmail.com
+
+{"action_id": "3d5ebf4f-f395-4f07-bc6b-ad1c16fcdc86", "action_type": "DELINQUENT_NOTICE", "partition": 2, "offset": 4, "event": "message_consumed", "timestamp": "2025-12-26T12:41:08.305596Z", "level": "info"}
+MESSAGE #47 RECEIVED
+   Action ID: 959fff85-e01d-48b3-b7f1-1f48fdb7041e
+   Action Type: DELINQUENT_NOTICE
+   Target System: lob
+   Partition: 0
+   Offset: 35
+   Idempotency Key: c530a543adf09c76...
+   Action Data:
+       • loan_id: 102
+       • email: user2@gmail.com
+
+{"action_id": "959fff85-e01d-48b3-b7f1-1f48fdb7041e", "action_type": "DELINQUENT_NOTICE", "partition": 0, "offset": 35, "event": "message_consumed", "timestamp": "2025-12-26T12:41:08.307926Z", "level": "info"}
+MESSAGE #48 RECEIVED
+   Action ID: 12141254-c45d-4c23-b884-e7ac9829a6b2
+   Action Type: DELINQUENT_NOTICE
+   Target System: lob
+   Partition: 0
+   Offset: 36
+   Idempotency Key: 1de8b565ee52eefd...
+   Action Data:
+       • loan_id: 103
+       • email: user3@gmail.com
+
+{"action_id": "12141254-c45d-4c23-b884-e7ac9829a6b2", "action_type": "DELINQUENT_NOTICE", "partition": 0, "offset": 36, "event": "message_consumed", "timestamp": "2025-12-26T12:41:08.311481Z", "level": "info"}
+MESSAGE #49 RECEIVED
+   Action ID: 0dde5592-09b8-4240-94c9-3e768fcb8d66
+   Action Type: DELINQUENT_NOTICE
+   Target System: lob
+   Partition: 0
+   Offset: 37
+   Idempotency Key: 84f0a0d1fcb90997...
+   Action Data:
+       • loan_id: 104
+       • email: user4@gmail.com
+
+{"action_id": "0dde5592-09b8-4240-94c9-3e768fcb8d66", "action_type": "DELINQUENT_NOTICE", "partition": 0, "offset": 37, "event": "message_consumed", "timestamp": "2025-12-26T12:41:08.316803Z", "level": "info"}
+MESSAGE #50 RECEIVED
+   Action ID: c079275d-0531-400c-8835-a12bd66d2c18
+   Action Type: DELINQUENT_NOTICE
+   Target System: lob
+   Partition: 2
+   Offset: 5
+   Idempotency Key: 692e017c20871acb...
+   Action Data:
+       • loan_id: 105
+       • email: user5@gmail.com
+
+{"action_id": "c079275d-0531-400c-8835-a12bd66d2c18", "action_type": "DELINQUENT_NOTICE", "partition": 2, "offset": 5, "event": "message_consumed", "timestamp": "2025-12-26T12:41:08.319043Z", "level": "info"}
+MESSAGE #51 RECEIVED
+   Action ID: edb63325-2454-4ad8-8354-d12e85e8c3c7
+   Action Type: DELINQUENT_NOTICE
+   Target System: lob
+   Partition: 0
+   Offset: 38
+   Idempotency Key: b2e3366e59721cb0...
+   Action Data:
+       • loan_id: 106
+       • email: user6@gmail.com
+
+{"action_id": "edb63325-2454-4ad8-8354-d12e85e8c3c7", "action_type": "DELINQUENT_NOTICE", "partition": 0, "offset": 38, "event": "message_consumed", "timestamp": "2025-12-26T12:41:08.321556Z", "level": "info"}
+MESSAGE #52 RECEIVED
+   Action ID: df1dd878-3ab7-4168-8697-f16f59ca5234
+   Action Type: DELINQUENT_NOTICE
+   Target System: lob
+   Partition: 1
+   Offset: 6
+   Idempotency Key: 7818b013df211aa4...
+   Action Data:
+       • loan_id: 107
+       • email: user7@gmail.com
+
+{"action_id": "df1dd878-3ab7-4168-8697-f16f59ca5234", "action_type": "DELINQUENT_NOTICE", "partition": 1, "offset": 6, "event": "message_consumed", "timestamp": "2025-12-26T12:41:08.323172Z", "level": "info"}
+MESSAGE #53 RECEIVED
+   Action ID: 5afe77a4-6069-475d-ae6a-53b16df61cb3
+   Action Type: DELINQUENT_NOTICE
+   Target System: lob
+   Partition: 1
+   Offset: 7
+   Idempotency Key: 00f28bff638f6713...
+   Action Data:
+       • loan_id: 108
+       • email: user8@gmail.com
+
+{"action_id": "5afe77a4-6069-475d-ae6a-53b16df61cb3", "action_type": "DELINQUENT_NOTICE", "partition": 1, "offset": 7, "event": "message_consumed", "timestamp": "2025-12-26T12:41:08.325311Z", "level": "info"}
+MESSAGE #54 RECEIVED
+   Action ID: 652f5cc0-c401-48b6-9174-73267e722489
+   Action Type: DELINQUENT_NOTICE
+   Target System: lob
+   Partition: 1
+   Offset: 8
+   Idempotency Key: 0d7e8a9a383ef6e2...
+   Action Data:
+       • loan_id: 109
+       • email: user9@gmail.com
+
+{"action_id": "652f5cc0-c401-48b6-9174-73267e722489", "action_type": "DELINQUENT_NOTICE", "partition": 1, "offset": 8, "event": "message_consumed", "timestamp": "2025-12-26T12:41:08.327561Z", "level": "info"}
+MESSAGE #55 RECEIVED
+   Action ID: f6d35346-cd4a-4b7d-8b29-749a77eabd4b
+   Action Type: DELINQUENT_NOTICE
+   Target System: lob
+   Partition: 0
+   Offset: 39
+   Idempotency Key: 9618dbaad099af8c...
+   Action Data:
+       • loan_id: 100
+       • email: user0@gmail.com
+
+{"action_id": "f6d35346-cd4a-4b7d-8b29-749a77eabd4b", "action_type": "DELINQUENT_NOTICE", "partition": 0, "offset": 39, "event": "message_consumed", "timestamp": "2025-12-26T12:41:09.355241Z", "level": "info"}
+MESSAGE #56 RECEIVED
+   Action ID: f7edc6da-cab8-4655-bce8-df0fe2b97db7
+   Action Type: DELINQUENT_NOTICE
+   Target System: lob
+   Partition: 2
+   Offset: 6
+   Idempotency Key: db00da5b831dc712...
+   Action Data:
+       • loan_id: 101
+       • email: user1@gmail.com
+
+{"action_id": "f7edc6da-cab8-4655-bce8-df0fe2b97db7", "action_type": "DELINQUENT_NOTICE", "partition": 2, "offset": 6, "event": "message_consumed", "timestamp": "2025-12-26T12:41:09.365364Z", "level": "info"}
+MESSAGE #57 RECEIVED
+   Action ID: 92aaa4a9-b304-464e-8232-1afc79aac7f2
+   Action Type: DELINQUENT_NOTICE
+   Target System: lob
+   Partition: 0
+   Offset: 40
+   Idempotency Key: c530a543adf09c76...
+   Action Data:
+       • loan_id: 102
+       • email: user2@gmail.com
+
+{"action_id": "92aaa4a9-b304-464e-8232-1afc79aac7f2", "action_type": "DELINQUENT_NOTICE", "partition": 0, "offset": 40, "event": "message_consumed", "timestamp": "2025-12-26T12:41:09.365364Z", "level": "info"}
+MESSAGE #58 RECEIVED
+   Action ID: 877e5dc6-16a6-4287-9620-5c90c6a8d512
+   Action Type: DELINQUENT_NOTICE
+   Target System: lob
+   Partition: 0
+   Offset: 41
+   Idempotency Key: 1de8b565ee52eefd...
+   Action Data:
+       • loan_id: 103
+       • email: user3@gmail.com
+
+{"action_id": "877e5dc6-16a6-4287-9620-5c90c6a8d512", "action_type": "DELINQUENT_NOTICE", "partition": 0, "offset": 41, "event": "message_consumed", "timestamp": "2025-12-26T12:41:09.365364Z", "level": "info"}
+MESSAGE #59 RECEIVED
+   Action ID: e83de1a2-6dd5-4bfd-8019-69b22b0f4b8a
+   Action Type: DELINQUENT_NOTICE
+   Target System: lob
+   Partition: 0
+   Offset: 42
+   Idempotency Key: 84f0a0d1fcb90997...
+   Action Data:
+       • loan_id: 104
+       • email: user4@gmail.com
+
+{"action_id": "e83de1a2-6dd5-4bfd-8019-69b22b0f4b8a", "action_type": "DELINQUENT_NOTICE", "partition": 0, "offset": 42, "event": "message_consumed", "timestamp": "2025-12-26T12:41:09.367095Z", "level": "info"}
+MESSAGE #60 RECEIVED
+   Action ID: 3ab46a9e-2bbc-4743-98ae-b4ec7aea651b
+   Action Type: DELINQUENT_NOTICE
+   Target System: lob
+   Partition: 2
+   Offset: 7
+   Idempotency Key: 692e017c20871acb...
+   Action Data:
+       • loan_id: 105
+       • email: user5@gmail.com
+
+{"action_id": "3ab46a9e-2bbc-4743-98ae-b4ec7aea651b", "action_type": "DELINQUENT_NOTICE", "partition": 2, "offset": 7, "event": "message_consumed", "timestamp": "2025-12-26T12:41:09.371876Z", "level": "info"}
+MESSAGE #61 RECEIVED
+   Action ID: b5896c82-11fc-4117-82bf-ce8bd504d7e5
+   Action Type: DELINQUENT_NOTICE
+   Target System: lob
+   Partition: 0
+   Offset: 43
+   Idempotency Key: b2e3366e59721cb0...
+   Action Data:
+       • loan_id: 106
+       • email: user6@gmail.com
+
+{"action_id": "b5896c82-11fc-4117-82bf-ce8bd504d7e5", "action_type": "DELINQUENT_NOTICE", "partition": 0, "offset": 43, "event": "message_consumed", "timestamp": "2025-12-26T12:41:09.374651Z", "level": "info"}
+MESSAGE #62 RECEIVED
+   Action ID: ef4fcb5c-0ca0-461d-9d5b-6622b17f5a08
+   Action Type: DELINQUENT_NOTICE
+   Target System: lob
+   Partition: 1
+   Offset: 9
+   Idempotency Key: 7818b013df211aa4...
+   Action Data:
+       • loan_id: 107
+       • email: user7@gmail.com
+
+{"action_id": "ef4fcb5c-0ca0-461d-9d5b-6622b17f5a08", "action_type": "DELINQUENT_NOTICE", "partition": 1, "offset": 9, "event": "message_consumed", "timestamp": "2025-12-26T12:41:09.379093Z", "level": "info"}
+MESSAGE #63 RECEIVED
+   Action ID: 24eb621e-47e6-4918-8acf-07edb5d82e52
+   Action Type: DELINQUENT_NOTICE
+   Target System: lob
+   Partition: 1
+   Offset: 10
+   Idempotency Key: 00f28bff638f6713...
+   Action Data:
+       • loan_id: 108
+       • email: user8@gmail.com
+
+{"action_id": "24eb621e-47e6-4918-8acf-07edb5d82e52", "action_type": "DELINQUENT_NOTICE", "partition": 1, "offset": 10, "event": "message_consumed", "timestamp": "2025-12-26T12:41:09.383709Z", "level": "info"}
+MESSAGE #64 RECEIVED
+   Action ID: 4ee9c90a-98ed-46e3-bacd-88ece34ce83f
+   Action Type: DELINQUENT_NOTICE
+   Target System: lob
+   Partition: 1
+   Offset: 11
+   Idempotency Key: 0d7e8a9a383ef6e2...
+   Action Data:
+       • loan_id: 109
+       • email: user9@gmail.com
+
+{"action_id": "4ee9c90a-98ed-46e3-bacd-88ece34ce83f", "action_type": "DELINQUENT_NOTICE", "partition": 1, "offset": 11, "event": "message_consumed", "timestamp": "2025-12-26T12:41:09.386431Z", "level": "info"}
+MESSAGE #65 RECEIVED
+   Action ID: 6bbe9735-a0f4-46cb-a337-2756bd77b3b9
+   Action Type: DELINQUENT_NOTICE
+   Target System: lob
+   Partition: 0
+   Offset: 44
+   Idempotency Key: 9618dbaad099af8c...
+   Action Data:
+       • loan_id: 100
+       • email: user0@gmail.com
+
+{"action_id": "6bbe9735-a0f4-46cb-a337-2756bd77b3b9", "action_type": "DELINQUENT_NOTICE", "partition": 0, "offset": 44, "event": "message_consumed", "timestamp": "2025-12-26T12:41:10.326673Z", "level": "info"}
+MESSAGE #66 RECEIVED
+   Action ID: 3d449e78-4ede-41af-8614-e4d89baf5d95
+   Action Type: DELINQUENT_NOTICE
+   Target System: lob
+   Partition: 2
+   Offset: 8
+   Idempotency Key: db00da5b831dc712...
+   Action Data:
+       • loan_id: 101
+       • email: user1@gmail.com
+
+{"action_id": "3d449e78-4ede-41af-8614-e4d89baf5d95", "action_type": "DELINQUENT_NOTICE", "partition": 2, "offset": 8, "event": "message_consumed", "timestamp": "2025-12-26T12:41:10.334867Z", "level": "info"}
+MESSAGE #67 RECEIVED
+   Action ID: 305df991-5a0c-4616-8179-33b52bab6811
+   Action Type: DELINQUENT_NOTICE
+   Target System: lob
+   Partition: 0
+   Offset: 45
+   Idempotency Key: c530a543adf09c76...
+   Action Data:
+       • loan_id: 102
+       • email: user2@gmail.com
+
+{"action_id": "305df991-5a0c-4616-8179-33b52bab6811", "action_type": "DELINQUENT_NOTICE", "partition": 0, "offset": 45, "event": "message_consumed", "timestamp": "2025-12-26T12:41:10.337797Z", "level": "info"}
+MESSAGE #68 RECEIVED
+   Action ID: 810f48af-6a88-41ef-b6f0-e9da58ddcf29
+   Action Type: DELINQUENT_NOTICE
+   Target System: lob
+   Partition: 0
+   Offset: 46
+   Idempotency Key: 1de8b565ee52eefd...
+   Action Data:
+       • loan_id: 103
+       • email: user3@gmail.com
+
+{"action_id": "810f48af-6a88-41ef-b6f0-e9da58ddcf29", "action_type": "DELINQUENT_NOTICE", "partition": 0, "offset": 46, "event": "message_consumed", "timestamp": "2025-12-26T12:41:10.345052Z", "level": "info"}
+MESSAGE #69 RECEIVED
+   Action ID: 777dc8ff-3dda-45a1-9d4f-e2f3857e3137
+   Action Type: DELINQUENT_NOTICE
+   Target System: lob
+   Partition: 0
+   Offset: 47
+   Idempotency Key: 84f0a0d1fcb90997...
+   Action Data:
+       • loan_id: 104
+       • email: user4@gmail.com
+
+{"action_id": "777dc8ff-3dda-45a1-9d4f-e2f3857e3137", "action_type": "DELINQUENT_NOTICE", "partition": 0, "offset": 47, "event": "message_consumed", "timestamp": "2025-12-26T12:41:10.351993Z", "level": "info"}
+MESSAGE #70 RECEIVED
+   Action ID: 80078009-6dbb-4119-aee4-7e8356fde157
+   Action Type: DELINQUENT_NOTICE
+   Target System: lob
+   Partition: 2
+   Offset: 9
+   Idempotency Key: 692e017c20871acb...
+   Action Data:
+       • loan_id: 105
+       • email: user5@gmail.com
+
+{"action_id": "80078009-6dbb-4119-aee4-7e8356fde157", "action_type": "DELINQUENT_NOTICE", "partition": 2, "offset": 9, "event": "message_consumed", "timestamp": "2025-12-26T12:41:10.358374Z", "level": "info"}
+MESSAGE #71 RECEIVED
+   Action ID: 6dc33d5e-184e-4676-a73b-298929c48582
+   Action Type: DELINQUENT_NOTICE
+   Target System: lob
+   Partition: 0
+   Offset: 48
+   Idempotency Key: b2e3366e59721cb0...
+   Action Data:
+       • loan_id: 106
+       • email: user6@gmail.com
+
+{"action_id": "6dc33d5e-184e-4676-a73b-298929c48582", "action_type": "DELINQUENT_NOTICE", "partition": 0, "offset": 48, "event": "message_consumed", "timestamp": "2025-12-26T12:41:10.363097Z", "level": "info"}
+MESSAGE #72 RECEIVED
+   Action ID: 406d6a08-6e87-44d8-a346-92a4e014bfb3
+   Action Type: DELINQUENT_NOTICE
+   Target System: lob
+   Partition: 1
+   Offset: 12
+   Idempotency Key: 7818b013df211aa4...
+   Action Data:
+       • loan_id: 107
+       • email: user7@gmail.com
+
+{"action_id": "406d6a08-6e87-44d8-a346-92a4e014bfb3", "action_type": "DELINQUENT_NOTICE", "partition": 1, "offset": 12, "event": "message_consumed", "timestamp": "2025-12-26T12:41:10.366726Z", "level": "info"}
+MESSAGE #73 RECEIVED
+   Action ID: 9131dfcf-5c45-486d-ab9d-649030e51710
+   Action Type: DELINQUENT_NOTICE
+   Target System: lob
+   Partition: 1
+   Offset: 13
+   Idempotency Key: 00f28bff638f6713...
+   Action Data:
+       • loan_id: 108
+       • email: user8@gmail.com
+
+{"action_id": "9131dfcf-5c45-486d-ab9d-649030e51710", "action_type": "DELINQUENT_NOTICE", "partition": 1, "offset": 13, "event": "message_consumed", "timestamp": "2025-12-26T12:41:10.371255Z", "level": "info"}
+MESSAGE #74 RECEIVED
+   Action ID: 99aa69d3-5d10-408c-9f34-da4e06b6ec24
+   Action Type: DELINQUENT_NOTICE
+   Target System: lob
+   Partition: 1
+   Offset: 14
+   Idempotency Key: 0d7e8a9a383ef6e2...
+   Action Data:
+       • loan_id: 109
+       • email: user9@gmail.com
+
+{"action_id": "99aa69d3-5d10-408c-9f34-da4e06b6ec24", "action_type": "DELINQUENT_NOTICE", "partition": 1, "offset": 14, "event": "message_consumed", "timestamp": "2025-12-26T12:41:10.374857Z", "level": "info"}
+MESSAGE #75 RECEIVED
+   Action ID: be460763-c605-4fb3-b92b-151fcfa2e169
+   Action Type: DELINQUENT_NOTICE
+   Target System: lob
+   Partition: 0
+   Offset: 49
+   Idempotency Key: 9618dbaad099af8c...
+   Action Data:
+       • loan_id: 100
+       • email: user0@gmail.com
+
+{"action_id": "be460763-c605-4fb3-b92b-151fcfa2e169", "action_type": "DELINQUENT_NOTICE", "partition": 0, "offset": 49, "event": "message_consumed", "timestamp": "2025-12-26T12:41:11.638414Z", "level": "info"}
+MESSAGE #76 RECEIVED
+   Action ID: 774e8bd8-9a82-46cd-b7cc-8d892db466be
+   Action Type: DELINQUENT_NOTICE
+   Target System: lob
+   Partition: 2
+   Offset: 10
+   Idempotency Key: db00da5b831dc712...
+   Action Data:
+       • loan_id: 101
+       • email: user1@gmail.com
+
+{"action_id": "774e8bd8-9a82-46cd-b7cc-8d892db466be", "action_type": "DELINQUENT_NOTICE", "partition": 2, "offset": 10, "event": "message_consumed", "timestamp": "2025-12-26T12:41:11.640270Z", "level": "info"}
+MESSAGE #77 RECEIVED
+   Action ID: 32d1d92b-5f34-4448-bef0-2464a5128621
+   Action Type: DELINQUENT_NOTICE
+   Target System: lob
+   Partition: 0
+   Offset: 50
+   Idempotency Key: c530a543adf09c76...
+   Action Data:
+       • loan_id: 102
+       • email: user2@gmail.com
+
+{"action_id": "32d1d92b-5f34-4448-bef0-2464a5128621", "action_type": "DELINQUENT_NOTICE", "partition": 0, "offset": 50, "event": "message_consumed", "timestamp": "2025-12-26T12:41:11.643762Z", "level": "info"}
+MESSAGE #78 RECEIVED
+   Action ID: 2b1862ca-b447-4d8a-8611-23cb41ac624b
+   Action Type: DELINQUENT_NOTICE
+   Target System: lob
+   Partition: 0
+   Offset: 51
+   Idempotency Key: 1de8b565ee52eefd...
+   Action Data:
+       • loan_id: 103
+       • email: user3@gmail.com
+
+{"action_id": "2b1862ca-b447-4d8a-8611-23cb41ac624b", "action_type": "DELINQUENT_NOTICE", "partition": 0, "offset": 51, "event": "message_consumed", "timestamp": "2025-12-26T12:41:11.655367Z", "level": "info"}
+MESSAGE #79 RECEIVED
+   Action ID: ac5ef692-7d93-45fe-8b88-8a55f083ba8c
+   Action Type: DELINQUENT_NOTICE
+   Target System: lob
+   Partition: 0
+   Offset: 52
+   Idempotency Key: 84f0a0d1fcb90997...
+   Action Data:
+       • loan_id: 104
+       • email: user4@gmail.com
+
+{"action_id": "ac5ef692-7d93-45fe-8b88-8a55f083ba8c", "action_type": "DELINQUENT_NOTICE", "partition": 0, "offset": 52, "event": "message_consumed", "timestamp": "2025-12-26T12:41:11.660551Z", "level": "info"}
+MESSAGE #80 RECEIVED
+   Action ID: 2acb9f8b-e902-4b96-b336-8c6b31820344
+   Action Type: DELINQUENT_NOTICE
+   Target System: lob
+   Partition: 2
+   Offset: 11
+   Idempotency Key: 692e017c20871acb...
+   Action Data:
+       • loan_id: 105
+       • email: user5@gmail.com
+
+{"action_id": "2acb9f8b-e902-4b96-b336-8c6b31820344", "action_type": "DELINQUENT_NOTICE", "partition": 2, "offset": 11, "event": "message_consumed", "timestamp": "2025-12-26T12:41:11.669088Z", "level": "info"}
+MESSAGE #81 RECEIVED
+   Action ID: e057f63f-1b76-4fc5-a7f0-d645dc2f02d2
+   Action Type: DELINQUENT_NOTICE
+   Target System: lob
+   Partition: 0
+   Offset: 53
+   Idempotency Key: b2e3366e59721cb0...
+   Action Data:
+       • loan_id: 106
+       • email: user6@gmail.com
+
+{"action_id": "e057f63f-1b76-4fc5-a7f0-d645dc2f02d2", "action_type": "DELINQUENT_NOTICE", "partition": 0, "offset": 53, "event": "message_consumed", "timestamp": "2025-12-26T12:41:11.674842Z", "level": "info"}
+MESSAGE #82 RECEIVED
+   Action ID: 9a009b50-7003-4768-887e-4ec9c248a384
+   Action Type: DELINQUENT_NOTICE
+   Target System: lob
+   Partition: 1
+   Offset: 15
+   Idempotency Key: 7818b013df211aa4...
+   Action Data:
+       • loan_id: 107
+       • email: user7@gmail.com
+
+{"action_id": "9a009b50-7003-4768-887e-4ec9c248a384", "action_type": "DELINQUENT_NOTICE", "partition": 1, "offset": 15, "event": "message_consumed", "timestamp": "2025-12-26T12:41:11.682273Z", "level": "info"}
+MESSAGE #83 RECEIVED
+   Action ID: 40c26f15-83e3-4360-8c6f-07c4df2694be
+   Action Type: DELINQUENT_NOTICE
+   Target System: lob
+   Partition: 1
+   Offset: 16
+   Idempotency Key: 00f28bff638f6713...
+   Action Data:
+       • loan_id: 108
+       • email: user8@gmail.com
+
+{"action_id": "40c26f15-83e3-4360-8c6f-07c4df2694be", "action_type": "DELINQUENT_NOTICE", "partition": 1, "offset": 16, "event": "message_consumed", "timestamp": "2025-12-26T12:41:11.689750Z", "level": "info"}
+MESSAGE #84 RECEIVED
+   Action ID: 375fa2b0-d304-4866-bc2a-d39535837190
+   Action Type: DELINQUENT_NOTICE
+   Target System: lob
+   Partition: 1
+   Offset: 17
+   Idempotency Key: 0d7e8a9a383ef6e2...
+   Action Data:
+       • loan_id: 109
+       • email: user9@gmail.com
+
+{"action_id": "375fa2b0-d304-4866-bc2a-d39535837190", "action_type": "DELINQUENT_NOTICE", "partition": 1, "offset": 17, "event": "message_consumed", "timestamp": "2025-12-26T12:41:11.698902Z", "level": "info"}
+MESSAGE #85 RECEIVED
+   Action ID: 4aef3e41-91c3-403a-be74-71e574ff7344
+   Action Type: DELINQUENT_NOTICE
+   Target System: lob
+   Partition: 0
+   Offset: 54
+   Idempotency Key: 9618dbaad099af8c...
+   Action Data:
+       • loan_id: 100
+       • email: user0@gmail.com
+
+{"action_id": "4aef3e41-91c3-403a-be74-71e574ff7344", "action_type": "DELINQUENT_NOTICE", "partition": 0, "offset": 54, "event": "message_consumed", "timestamp": "2025-12-26T12:41:13.115857Z", "level": "info"}
+MESSAGE #86 RECEIVED
+   Action ID: 628a4bcc-d0ed-435f-be49-3f2102dc767b
+   Action Type: DELINQUENT_NOTICE
+   Target System: lob
+   Partition: 2
+   Offset: 12
+   Idempotency Key: db00da5b831dc712...
+   Action Data:
+       • loan_id: 101
+       • email: user1@gmail.com
+
+{"action_id": "628a4bcc-d0ed-435f-be49-3f2102dc767b", "action_type": "DELINQUENT_NOTICE", "partition": 2, "offset": 12, "event": "message_consumed", "timestamp": "2025-12-26T12:41:13.119876Z", "level": "info"}
+MESSAGE #87 RECEIVED
+   Action ID: ceb9088d-a8b0-4264-9993-00e21da76b49
+   Action Type: DELINQUENT_NOTICE
+   Target System: lob
+   Partition: 0
+   Offset: 55
+   Idempotency Key: c530a543adf09c76...
+   Action Data:
+       • loan_id: 102
+       • email: user2@gmail.com
+
+{"action_id": "ceb9088d-a8b0-4264-9993-00e21da76b49", "action_type": "DELINQUENT_NOTICE", "partition": 0, "offset": 55, "event": "message_consumed", "timestamp": "2025-12-26T12:41:13.123827Z", "level": "info"}
+MESSAGE #88 RECEIVED
+   Action ID: 2f071482-89c1-493b-aa59-0bb36cd902cd
+   Action Type: DELINQUENT_NOTICE
+   Target System: lob
+   Partition: 0
+   Offset: 56
+   Idempotency Key: 1de8b565ee52eefd...
+   Action Data:
+       • loan_id: 103
+       • email: user3@gmail.com
+
+{"action_id": "2f071482-89c1-493b-aa59-0bb36cd902cd", "action_type": "DELINQUENT_NOTICE", "partition": 0, "offset": 56, "event": "message_consumed", "timestamp": "2025-12-26T12:41:13.127247Z", "level": "info"}
+MESSAGE #89 RECEIVED
+   Action ID: 3493756a-fece-4e9a-b2a9-22255167b9c1
+   Action Type: DELINQUENT_NOTICE
+   Target System: lob
+   Partition: 0
+   Offset: 57
+   Idempotency Key: 84f0a0d1fcb90997...
+   Action Data:
+       • loan_id: 104
+       • email: user4@gmail.com
+
+{"action_id": "3493756a-fece-4e9a-b2a9-22255167b9c1", "action_type": "DELINQUENT_NOTICE", "partition": 0, "offset": 57, "event": "message_consumed", "timestamp": "2025-12-26T12:41:13.130656Z", "level": "info"}
+MESSAGE #90 RECEIVED
+   Action ID: a2ff84e5-83d7-4328-939e-3ab9ea46f095
+   Action Type: DELINQUENT_NOTICE
+   Target System: lob
+   Partition: 2
+   Offset: 13
+   Idempotency Key: 692e017c20871acb...
+   Action Data:
+       • loan_id: 105
+       • email: user5@gmail.com
+
+{"action_id": "a2ff84e5-83d7-4328-939e-3ab9ea46f095", "action_type": "DELINQUENT_NOTICE", "partition": 2, "offset": 13, "event": "message_consumed", "timestamp": "2025-12-26T12:41:13.135364Z", "level": "info"}
+MESSAGE #91 RECEIVED
+   Action ID: f8b3946f-4893-47c7-b139-bac3a482b871
+   Action Type: DELINQUENT_NOTICE
+   Target System: lob
+   Partition: 0
+   Offset: 58
+   Idempotency Key: b2e3366e59721cb0...
+   Action Data:
+       • loan_id: 106
+       • email: user6@gmail.com
+
+{"action_id": "f8b3946f-4893-47c7-b139-bac3a482b871", "action_type": "DELINQUENT_NOTICE", "partition": 0, "offset": 58, "event": "message_consumed", "timestamp": "2025-12-26T12:41:13.137586Z", "level": "info"}
+MESSAGE #92 RECEIVED
+   Action ID: 2e8541ed-00fc-4c41-a00c-c584b7562a5d
+   Action Type: DELINQUENT_NOTICE
+   Target System: lob
+   Partition: 1
+   Offset: 18
+   Idempotency Key: 7818b013df211aa4...
+   Action Data:
+       • loan_id: 107
+       • email: user7@gmail.com
+
+{"action_id": "2e8541ed-00fc-4c41-a00c-c584b7562a5d", "action_type": "DELINQUENT_NOTICE", "partition": 1, "offset": 18, "event": "message_consumed", "timestamp": "2025-12-26T12:41:13.140991Z", "level": "info"}
+MESSAGE #93 RECEIVED
+   Action ID: 323bed52-7756-4e73-a015-e3aaa0a63700
+   Action Type: DELINQUENT_NOTICE
+   Target System: lob
+   Partition: 1
+   Offset: 19
+   Idempotency Key: 00f28bff638f6713...
+   Action Data:
+       • loan_id: 108
+       • email: user8@gmail.com
+
+{"action_id": "323bed52-7756-4e73-a015-e3aaa0a63700", "action_type": "DELINQUENT_NOTICE", "partition": 1, "offset": 19, "event": "message_consumed", "timestamp": "2025-12-26T12:41:13.143724Z", "level": "info"}
+MESSAGE #94 RECEIVED
+   Action ID: 4c397c6e-0e5e-4488-b39c-1c82a9f9863e
+   Action Type: DELINQUENT_NOTICE
+   Target System: lob
+   Partition: 1
+   Offset: 20
+   Idempotency Key: 0d7e8a9a383ef6e2...
+   Action Data:
+       • loan_id: 109
+       • email: user9@gmail.com
+
+{"action_id": "4c397c6e-0e5e-4488-b39c-1c82a9f9863e", "action_type": "DELINQUENT_NOTICE", "partition": 1, "offset": 20, "event": "message_consumed", "timestamp": "2025-12-26T12:41:13.146451Z", "level": "info"}
+MESSAGE #95 RECEIVED
+   Action ID: 777f31cd-d76e-4f51-bc74-63dbb165684b
+   Action Type: DELINQUENT_NOTICE
+   Target System: lob
+   Partition: 0
+   Offset: 59
+   Idempotency Key: 9618dbaad099af8c...
+   Action Data:
+       • loan_id: 100
+       • email: user0@gmail.com
+
+{"action_id": "777f31cd-d76e-4f51-bc74-63dbb165684b", "action_type": "DELINQUENT_NOTICE", "partition": 0, "offset": 59, "event": "message_consumed", "timestamp": "2025-12-26T12:41:14.396384Z", "level": "info"}
+MESSAGE #96 RECEIVED
+   Action ID: 00d92f43-156a-4fa8-8267-9b5f3a41ea11
+   Action Type: DELINQUENT_NOTICE
+   Target System: lob
+   Partition: 2
+   Offset: 14
+   Idempotency Key: db00da5b831dc712...
+   Action Data:
+       • loan_id: 101
+       • email: user1@gmail.com
+
+{"action_id": "00d92f43-156a-4fa8-8267-9b5f3a41ea11", "action_type": "DELINQUENT_NOTICE", "partition": 2, "offset": 14, "event": "message_consumed", "timestamp": "2025-12-26T12:41:14.398679Z", "level": "info"}
+MESSAGE #97 RECEIVED
+   Action ID: cb492b30-d5a7-4f6c-8ece-bd02f483bc41
+   Action Type: DELINQUENT_NOTICE
+   Target System: lob
+   Partition: 0
+   Offset: 60
+   Idempotency Key: c530a543adf09c76...
+   Action Data:
+       • loan_id: 102
+       • email: user2@gmail.com
+
+{"action_id": "cb492b30-d5a7-4f6c-8ece-bd02f483bc41", "action_type": "DELINQUENT_NOTICE", "partition": 0, "offset": 60, "event": "message_consumed", "timestamp": "2025-12-26T12:41:14.401541Z", "level": "info"}
+MESSAGE #98 RECEIVED
+   Action ID: 99d6d8f3-3bcb-4b00-9327-6267db0f52a1
+   Action Type: DELINQUENT_NOTICE
+   Target System: lob
+   Partition: 0
+   Offset: 61
+   Idempotency Key: 1de8b565ee52eefd...
+   Action Data:
+       • loan_id: 103
+       • email: user3@gmail.com
+
+{"action_id": "99d6d8f3-3bcb-4b00-9327-6267db0f52a1", "action_type": "DELINQUENT_NOTICE", "partition": 0, "offset": 61, "event": "message_consumed", "timestamp": "2025-12-26T12:41:14.403246Z", "level": "info"}
+MESSAGE #99 RECEIVED
+   Action ID: fa5c029b-f4d2-4835-9e9e-ee9e034eb12e
+   Action Type: DELINQUENT_NOTICE
+   Target System: lob
+   Partition: 0
+   Offset: 62
+   Idempotency Key: 84f0a0d1fcb90997...
+   Action Data:
+       • loan_id: 104
+       • email: user4@gmail.com
+
+{"action_id": "fa5c029b-f4d2-4835-9e9e-ee9e034eb12e", "action_type": "DELINQUENT_NOTICE", "partition": 0, "offset": 62, "event": "message_consumed", "timestamp": "2025-12-26T12:41:14.405035Z", "level": "info"}
+MESSAGE #100 RECEIVED
+   Action ID: 90eae74b-a5a9-4f81-bf57-035db34beb4f
+   Action Type: DELINQUENT_NOTICE
+   Target System: lob
+   Partition: 2
+   Offset: 15
+   Idempotency Key: 692e017c20871acb...
+   Action Data:
+       • loan_id: 105
+       • email: user5@gmail.com
+
+{"action_id": "90eae74b-a5a9-4f81-bf57-035db34beb4f", "action_type": "DELINQUENT_NOTICE", "partition": 2, "offset": 15, "event": "message_consumed", "timestamp": "2025-12-26T12:41:14.408505Z", "level": "info"}
+MESSAGE #101 RECEIVED
+   Action ID: 55529c3b-2854-4348-9013-31a106335b3b
+   Action Type: DELINQUENT_NOTICE
+   Target System: lob
+   Partition: 0
+   Offset: 63
+   Idempotency Key: b2e3366e59721cb0...
+   Action Data:
+       • loan_id: 106
+       • email: user6@gmail.com
+
+{"action_id": "55529c3b-2854-4348-9013-31a106335b3b", "action_type": "DELINQUENT_NOTICE", "partition": 0, "offset": 63, "event": "message_consumed", "timestamp": "2025-12-26T12:41:14.411879Z", "level": "info"}
+MESSAGE #102 RECEIVED
+   Action ID: d5363db2-df80-48b4-9e76-286c3b5c4669
+   Action Type: DELINQUENT_NOTICE
+   Target System: lob
+   Partition: 1
+   Offset: 21
+   Idempotency Key: 7818b013df211aa4...
+   Action Data:
+       • loan_id: 107
+       • email: user7@gmail.com
+
+{"action_id": "d5363db2-df80-48b4-9e76-286c3b5c4669", "action_type": "DELINQUENT_NOTICE", "partition": 1, "offset": 21, "event": "message_consumed", "timestamp": "2025-12-26T12:41:14.415101Z", "level": "info"}
+MESSAGE #103 RECEIVED
+   Action ID: 28209a0e-9ab8-4b20-b004-9d1d7f84a70c
+   Action Type: DELINQUENT_NOTICE
+   Target System: lob
+   Partition: 1
+   Offset: 22
+   Idempotency Key: 00f28bff638f6713...
+   Action Data:
+       • loan_id: 108
+       • email: user8@gmail.com
+
+{"action_id": "28209a0e-9ab8-4b20-b004-9d1d7f84a70c", "action_type": "DELINQUENT_NOTICE", "partition": 1, "offset": 22, "event": "message_consumed", "timestamp": "2025-12-26T12:41:14.417299Z", "level": "info"}
+MESSAGE #104 RECEIVED
+   Action ID: c2d7ddfe-4496-4adb-8e18-59ba340b578b
+   Action Type: DELINQUENT_NOTICE
+   Target System: lob
+   Partition: 1
+   Offset: 23
+   Idempotency Key: 0d7e8a9a383ef6e2...
+   Action Data:
+       • loan_id: 109
+       • email: user9@gmail.com
+
+{"action_id": "c2d7ddfe-4496-4adb-8e18-59ba340b578b", "action_type": "DELINQUENT_NOTICE", "partition": 1, "offset": 23, "event": "message_consumed", "timestamp": "2025-12-26T12:41:14.420198Z", "level": "info"}
+MESSAGE #105 RECEIVED
+   Action ID: c871b352-2794-4640-ab66-5f627eab2aeb
+   Action Type: DELINQUENT_NOTICE
+   Target System: lob
+   Partition: 0
+   Offset: 64
+   Idempotency Key: 9618dbaad099af8c...
+   Action Data:
+       • loan_id: 100
+       • email: user0@gmail.com
+
+{"action_id": "c871b352-2794-4640-ab66-5f627eab2aeb", "action_type": "DELINQUENT_NOTICE", "partition": 0, "offset": 64, "event": "message_consumed", "timestamp": "2025-12-26T12:41:15.549659Z", "level": "info"}
+MESSAGE #106 RECEIVED
+   Action ID: a2e64710-36c9-4853-bbe9-452d6cdff874
+   Action Type: DELINQUENT_NOTICE
+   Target System: lob
+   Partition: 2
+   Offset: 16
+   Idempotency Key: db00da5b831dc712...
+   Action Data:
+       • loan_id: 101
+       • email: user1@gmail.com
+
+{"action_id": "a2e64710-36c9-4853-bbe9-452d6cdff874", "action_type": "DELINQUENT_NOTICE", "partition": 2, "offset": 16, "event": "message_consumed", "timestamp": "2025-12-26T12:41:15.554389Z", "level": "info"}
+MESSAGE #107 RECEIVED
+   Action ID: 14a63033-d59a-4bfc-812a-d8bdf74ae427
+   Action Type: DELINQUENT_NOTICE
+   Target System: lob
+   Partition: 0
+   Offset: 65
+   Idempotency Key: c530a543adf09c76...
+   Action Data:
+       • loan_id: 102
+       • email: user2@gmail.com
+
+{"action_id": "14a63033-d59a-4bfc-812a-d8bdf74ae427", "action_type": "DELINQUENT_NOTICE", "partition": 0, "offset": 65, "event": "message_consumed", "timestamp": "2025-12-26T12:41:15.557025Z", "level": "info"}
+MESSAGE #108 RECEIVED
+   Action ID: 82341d19-49a9-4987-8db3-869a78af094f
+   Action Type: DELINQUENT_NOTICE
+   Target System: lob
+   Partition: 0
+   Offset: 66
+   Idempotency Key: 1de8b565ee52eefd...
+   Action Data:
+       • loan_id: 103
+       • email: user3@gmail.com
+
+{"action_id": "82341d19-49a9-4987-8db3-869a78af094f", "action_type": "DELINQUENT_NOTICE", "partition": 0, "offset": 66, "event": "message_consumed", "timestamp": "2025-12-26T12:41:15.559762Z", "level": "info"}
+MESSAGE #109 RECEIVED
+   Action ID: 5e732f88-5c00-4493-898c-37bfbbf3198f
+   Action Type: DELINQUENT_NOTICE
+   Target System: lob
+   Partition: 0
+   Offset: 67
+   Idempotency Key: 84f0a0d1fcb90997...
+   Action Data:
+       • loan_id: 104
+       • email: user4@gmail.com
+
+{"action_id": "5e732f88-5c00-4493-898c-37bfbbf3198f", "action_type": "DELINQUENT_NOTICE", "partition": 0, "offset": 67, "event": "message_consumed", "timestamp": "2025-12-26T12:41:15.564867Z", "level": "info"}
+MESSAGE #110 RECEIVED
+   Action ID: e76e30e6-d6b4-4437-9654-4a2e09fafb87
+   Action Type: DELINQUENT_NOTICE
+   Target System: lob
+   Partition: 2
+   Offset: 17
+   Idempotency Key: 692e017c20871acb...
+   Action Data:
+       • loan_id: 105
+       • email: user5@gmail.com
+
+{"action_id": "e76e30e6-d6b4-4437-9654-4a2e09fafb87", "action_type": "DELINQUENT_NOTICE", "partition": 2, "offset": 17, "event": "message_consumed", "timestamp": "2025-12-26T12:41:15.568313Z", "level": "info"}
+MESSAGE #111 RECEIVED
+   Action ID: 59505f26-c8a0-4458-bc01-f71edd3d5014
+   Action Type: DELINQUENT_NOTICE
+   Target System: lob
+   Partition: 0
+   Offset: 68
+   Idempotency Key: b2e3366e59721cb0...
+   Action Data:
+       • loan_id: 106
+       • email: user6@gmail.com
+
+{"action_id": "59505f26-c8a0-4458-bc01-f71edd3d5014", "action_type": "DELINQUENT_NOTICE", "partition": 0, "offset": 68, "event": "message_consumed", "timestamp": "2025-12-26T12:41:15.571675Z", "level": "info"}
+MESSAGE #112 RECEIVED
+   Action ID: ab319a60-bd5b-4984-8ce5-9a3d462e42fd
+   Action Type: DELINQUENT_NOTICE
+   Target System: lob
+   Partition: 1
+   Offset: 24
+   Idempotency Key: 7818b013df211aa4...
+   Action Data:
+       • loan_id: 107
+       • email: user7@gmail.com
+
+{"action_id": "ab319a60-bd5b-4984-8ce5-9a3d462e42fd", "action_type": "DELINQUENT_NOTICE", "partition": 1, "offset": 24, "event": "message_consumed", "timestamp": "2025-12-26T12:41:15.573853Z", "level": "info"}
+MESSAGE #113 RECEIVED
+   Action ID: f7509443-baa1-4e22-9d2d-74a239585381
+   Action Type: DELINQUENT_NOTICE
+   Target System: lob
+   Partition: 1
+   Offset: 25
+   Idempotency Key: 00f28bff638f6713...
+   Action Data:
+       • loan_id: 108
+       • email: user8@gmail.com
+
+{"action_id": "f7509443-baa1-4e22-9d2d-74a239585381", "action_type": "DELINQUENT_NOTICE", "partition": 1, "offset": 25, "event": "message_consumed", "timestamp": "2025-12-26T12:41:15.577293Z", "level": "info"}
+MESSAGE #114 RECEIVED
+   Action ID: 92a9e262-0f47-4828-9a16-bca83aa45047
+   Action Type: DELINQUENT_NOTICE
+   Target System: lob
+   Partition: 1
+   Offset: 26
+   Idempotency Key: 0d7e8a9a383ef6e2...
+   Action Data:
+       • loan_id: 109
+       • email: user9@gmail.com
+
+{"action_id": "92a9e262-0f47-4828-9a16-bca83aa45047", "action_type": "DELINQUENT_NOTICE", "partition": 1, "offset": 26, "event": "message_consumed", "timestamp": "2025-12-26T12:41:15.580568Z", "level": "info"}
+MESSAGE #115 RECEIVED
+   Action ID: c09cc5d4-4687-4ecc-9642-e000107a9ea1
+   Action Type: DELINQUENT_NOTICE
+   Target System: lob
+   Partition: 0
+   Offset: 69
+   Idempotency Key: 9618dbaad099af8c...
+   Action Data:
+       • loan_id: 100
+       • email: user0@gmail.com
+
+{"action_id": "c09cc5d4-4687-4ecc-9642-e000107a9ea1", "action_type": "DELINQUENT_NOTICE", "partition": 0, "offset": 69, "event": "message_consumed", "timestamp": "2025-12-26T12:41:16.774863Z", "level": "info"}
+MESSAGE #116 RECEIVED
+   Action ID: 2d3a5824-a12f-431f-8826-48a23a418ac7
+   Action Type: DELINQUENT_NOTICE
+   Target System: lob
+   Partition: 2
+   Offset: 18
+   Idempotency Key: db00da5b831dc712...
+   Action Data:
+       • loan_id: 101
+       • email: user1@gmail.com
+
+{"action_id": "2d3a5824-a12f-431f-8826-48a23a418ac7", "action_type": "DELINQUENT_NOTICE", "partition": 2, "offset": 18, "event": "message_consumed", "timestamp": "2025-12-26T12:41:16.776590Z", "level": "info"}
+MESSAGE #117 RECEIVED
+   Action ID: a767cb88-9a84-4be5-8fdc-142c6383c6a7
+   Action Type: DELINQUENT_NOTICE
+   Target System: lob
+   Partition: 0
+   Offset: 70
+   Idempotency Key: c530a543adf09c76...
+   Action Data:
+       • loan_id: 102
+       • email: user2@gmail.com
+
+{"action_id": "a767cb88-9a84-4be5-8fdc-142c6383c6a7", "action_type": "DELINQUENT_NOTICE", "partition": 0, "offset": 70, "event": "message_consumed", "timestamp": "2025-12-26T12:41:16.779422Z", "level": "info"}
+MESSAGE #118 RECEIVED
+   Action ID: 588b06e8-a6ad-4ac8-b572-18565e2e339b
+   Action Type: DELINQUENT_NOTICE
+   Target System: lob
+   Partition: 0
+   Offset: 71
+   Idempotency Key: 1de8b565ee52eefd...
+   Action Data:
+       • loan_id: 103
+       • email: user3@gmail.com
+
+{"action_id": "588b06e8-a6ad-4ac8-b572-18565e2e339b", "action_type": "DELINQUENT_NOTICE", "partition": 0, "offset": 71, "event": "message_consumed", "timestamp": "2025-12-26T12:41:16.782772Z", "level": "info"}
+MESSAGE #119 RECEIVED
+   Action ID: 4ad6b121-1ef2-4461-af19-7a6a4b4f6b08
+   Action Type: DELINQUENT_NOTICE
+   Target System: lob
+   Partition: 0
+   Offset: 72
+   Idempotency Key: 84f0a0d1fcb90997...
+   Action Data:
+       • loan_id: 104
+       • email: user4@gmail.com
+
+{"action_id": "4ad6b121-1ef2-4461-af19-7a6a4b4f6b08", "action_type": "DELINQUENT_NOTICE", "partition": 0, "offset": 72, "event": "message_consumed", "timestamp": "2025-12-26T12:41:16.785232Z", "level": "info"}
+MESSAGE #120 RECEIVED
+   Action ID: 27a8e8a0-b22a-4841-a9b4-83e19565794e
+   Action Type: DELINQUENT_NOTICE
+   Target System: lob
+   Partition: 2
+   Offset: 19
+   Idempotency Key: 692e017c20871acb...
+   Action Data:
+       • loan_id: 105
+       • email: user5@gmail.com
+
+{"action_id": "27a8e8a0-b22a-4841-a9b4-83e19565794e", "action_type": "DELINQUENT_NOTICE", "partition": 2, "offset": 19, "event": "message_consumed", "timestamp": "2025-12-26T12:41:16.790166Z", "level": "info"}
+MESSAGE #121 RECEIVED
+   Action ID: 1e421c90-8e1b-4dc3-b98e-adfef9ff7b4a
+   Action Type: DELINQUENT_NOTICE
+   Target System: lob
+   Partition: 0
+   Offset: 73
+   Idempotency Key: b2e3366e59721cb0...
+   Action Data:
+       • loan_id: 106
+       • email: user6@gmail.com
+
+{"action_id": "1e421c90-8e1b-4dc3-b98e-adfef9ff7b4a", "action_type": "DELINQUENT_NOTICE", "partition": 0, "offset": 73, "event": "message_consumed", "timestamp": "2025-12-26T12:41:16.793881Z", "level": "info"}
+MESSAGE #122 RECEIVED
+   Action ID: 4e1594d7-db27-4fa8-bb27-c85d0babafe2
+   Action Type: DELINQUENT_NOTICE
+   Target System: lob
+   Partition: 1
+   Offset: 27
+   Idempotency Key: 7818b013df211aa4...
+   Action Data:
+       • loan_id: 107
+       • email: user7@gmail.com
+
+{"action_id": "4e1594d7-db27-4fa8-bb27-c85d0babafe2", "action_type": "DELINQUENT_NOTICE", "partition": 1, "offset": 27, "event": "message_consumed", "timestamp": "2025-12-26T12:41:16.796819Z", "level": "info"}
+MESSAGE #123 RECEIVED
+   Action ID: 3e3aac3c-16f1-43d0-a040-45f6c3d760a5
+   Action Type: DELINQUENT_NOTICE
+   Target System: lob
+   Partition: 1
+   Offset: 28
+   Idempotency Key: 00f28bff638f6713...
+   Action Data:
+       • loan_id: 108
+       • email: user8@gmail.com
+
+{"action_id": "3e3aac3c-16f1-43d0-a040-45f6c3d760a5", "action_type": "DELINQUENT_NOTICE", "partition": 1, "offset": 28, "event": "message_consumed", "timestamp": "2025-12-26T12:41:16.799300Z", "level": "info"}
+MESSAGE #124 RECEIVED
+   Action ID: 3c97840a-5d56-4276-9c5f-e42ee618a331
+   Action Type: DELINQUENT_NOTICE
+   Target System: lob
+   Partition: 1
+   Offset: 29
+   Idempotency Key: 0d7e8a9a383ef6e2...
+   Action Data:
+       • loan_id: 109
+       • email: user9@gmail.com
+
+{"action_id": "3c97840a-5d56-4276-9c5f-e42ee618a331", "action_type": "DELINQUENT_NOTICE", "partition": 1, "offset": 29, "event": "message_consumed", "timestamp": "2025-12-26T12:41:16.802437Z", "level": "info"}
+MESSAGE #125 RECEIVED
+   Action ID: c5dc474a-1e70-4e6e-9526-8198b4d93aba
+   Action Type: DELINQUENT_NOTICE
+   Target System: lob
+   Partition: 0
+   Offset: 74
+   Idempotency Key: 9618dbaad099af8c...
+   Action Data:
+       • loan_id: 100
+       • email: user0@gmail.com
+
+{"action_id": "c5dc474a-1e70-4e6e-9526-8198b4d93aba", "action_type": "DELINQUENT_NOTICE", "partition": 0, "offset": 74, "event": "message_consumed", "timestamp": "2025-12-26T12:46:27.147372Z", "level": "info"}
+MESSAGE #126 RECEIVED
+   Action ID: 4e5e0104-8b34-46d9-913a-fc97252039c3
+   Action Type: DELINQUENT_NOTICE
+   Target System: lob
+   Partition: 2
+   Offset: 20
+   Idempotency Key: db00da5b831dc712...
+   Action Data:
+       • loan_id: 101
+       • email: user1@gmail.com
+
+{"action_id": "4e5e0104-8b34-46d9-913a-fc97252039c3", "action_type": "DELINQUENT_NOTICE", "partition": 2, "offset": 20, "event": "message_consumed", "timestamp": "2025-12-26T12:46:27.151637Z", "level": "info"}
+MESSAGE #127 RECEIVED
+   Action ID: d5802aa9-7f3f-4d4b-8bec-7043ac8988a5
+   Action Type: DELINQUENT_NOTICE
+   Target System: lob
+   Partition: 0
+   Offset: 75
+   Idempotency Key: c530a543adf09c76...
+   Action Data:
+       • loan_id: 102
+       • email: user2@gmail.com
+
+{"action_id": "d5802aa9-7f3f-4d4b-8bec-7043ac8988a5", "action_type": "DELINQUENT_NOTICE", "partition": 0, "offset": 75, "event": "message_consumed", "timestamp": "2025-12-26T12:46:27.159783Z", "level": "info"}
+MESSAGE #128 RECEIVED
+   Action ID: bf203e55-0b76-4f3c-aff7-a0b35e35011e
+   Action Type: DELINQUENT_NOTICE
+   Target System: lob
+   Partition: 0
+   Offset: 76
+   Idempotency Key: 1de8b565ee52eefd...
+   Action Data:
+       • loan_id: 103
+       • email: user3@gmail.com
+
+{"action_id": "bf203e55-0b76-4f3c-aff7-a0b35e35011e", "action_type": "DELINQUENT_NOTICE", "partition": 0, "offset": 76, "event": "message_consumed", "timestamp": "2025-12-26T12:46:27.166477Z", "level": "info"}
+MESSAGE #129 RECEIVED
+   Action ID: fe192a74-eae3-4e49-9da7-22e54483735c
+   Action Type: DELINQUENT_NOTICE
+   Target System: lob
+   Partition: 0
+   Offset: 77
+   Idempotency Key: 84f0a0d1fcb90997...
+   Action Data:
+       • loan_id: 104
+       • email: user4@gmail.com
+
+{"action_id": "fe192a74-eae3-4e49-9da7-22e54483735c", "action_type": "DELINQUENT_NOTICE", "partition": 0, "offset": 77, "event": "message_consumed", "timestamp": "2025-12-26T12:46:27.171642Z", "level": "info"}
+MESSAGE #130 RECEIVED
+   Action ID: a05ae760-cd46-48eb-8656-1b01e434289c
+   Action Type: DELINQUENT_NOTICE
+   Target System: lob
+   Partition: 2
+   Offset: 21
+   Idempotency Key: 692e017c20871acb...
+   Action Data:
+       • loan_id: 105
+       • email: user5@gmail.com
+
+{"action_id": "a05ae760-cd46-48eb-8656-1b01e434289c", "action_type": "DELINQUENT_NOTICE", "partition": 2, "offset": 21, "event": "message_consumed", "timestamp": "2025-12-26T12:46:27.177317Z", "level": "info"}
+MESSAGE #131 RECEIVED
+   Action ID: 9b2777ab-c112-4782-88a8-4987cff43dd8
+   Action Type: DELINQUENT_NOTICE
+   Target System: lob
+   Partition: 0
+   Offset: 78
+   Idempotency Key: b2e3366e59721cb0...
+   Action Data:
+       • loan_id: 106
+       • email: user6@gmail.com
+
+{"action_id": "9b2777ab-c112-4782-88a8-4987cff43dd8", "action_type": "DELINQUENT_NOTICE", "partition": 0, "offset": 78, "event": "message_consumed", "timestamp": "2025-12-26T12:46:27.211761Z", "level": "info"}
+MESSAGE #132 RECEIVED
+   Action ID: a24f148f-3f7c-41c1-87f6-818318d2c188
+   Action Type: DELINQUENT_NOTICE
+   Target System: lob
+   Partition: 1
+   Offset: 30
+   Idempotency Key: 7818b013df211aa4...
+   Action Data:
+       • loan_id: 107
+       • email: user7@gmail.com
+
+{"action_id": "a24f148f-3f7c-41c1-87f6-818318d2c188", "action_type": "DELINQUENT_NOTICE", "partition": 1, "offset": 30, "event": "message_consumed", "timestamp": "2025-12-26T12:46:27.214393Z", "level": "info"}
+MESSAGE #133 RECEIVED
+   Action ID: 89bfcafe-d9f8-4e0c-a1f5-67fbbef34628
+   Action Type: DELINQUENT_NOTICE
+   Target System: lob
+   Partition: 1
+   Offset: 31
+   Idempotency Key: 00f28bff638f6713...
+   Action Data:
+       • loan_id: 108
+       • email: user8@gmail.com
+
+{"action_id": "89bfcafe-d9f8-4e0c-a1f5-67fbbef34628", "action_type": "DELINQUENT_NOTICE", "partition": 1, "offset": 31, "event": "message_consumed", "timestamp": "2025-12-26T12:46:27.219667Z", "level": "info"}
+MESSAGE #134 RECEIVED
+   Action ID: 9c9ab661-46a9-46ef-94d4-11028d129c72
+   Action Type: DELINQUENT_NOTICE
+   Target System: lob
+   Partition: 1
+   Offset: 32
+   Idempotency Key: 0d7e8a9a383ef6e2...
+   Action Data:
+       • loan_id: 109
+       • email: user9@gmail.com
+
+{"action_id": "9c9ab661-46a9-46ef-94d4-11028d129c72", "action_type": "DELINQUENT_NOTICE", "partition": 1, "offset": 32, "event": "message_consumed", "timestamp": "2025-12-26T12:46:27.223560Z", "level": "info"}
+MESSAGE #135 RECEIVED
+   Action ID: 5f2a734f-8a54-492b-9fce-f2a7427a4c5f
+   Action Type: DELINQUENT_NOTICE
+   Target System: lob
+   Partition: 1
+   Offset: 33
+   Idempotency Key: 037a6f8290cfb04f...
+   Action Data:
+       • loan_id: 200
+       • email: user0@gmail.com
+
+{"action_id": "5f2a734f-8a54-492b-9fce-f2a7427a4c5f", "action_type": "DELINQUENT_NOTICE", "partition": 1, "offset": 33, "event": "message_consumed", "timestamp": "2025-12-26T12:51:02.009396Z", "level": "info"}
+MESSAGE #136 RECEIVED
+   Action ID: f5d6557a-119f-4c2b-a3e2-d77586ca30ed
+   Action Type: DELINQUENT_NOTICE
+   Target System: lob
+   Partition: 0
+   Offset: 79
+   Idempotency Key: 748c693a1ccaf132...
+   Action Data:
+       • loan_id: 201
+       • email: user1@gmail.com
+
+{"action_id": "f5d6557a-119f-4c2b-a3e2-d77586ca30ed", "action_type": "DELINQUENT_NOTICE", "partition": 0, "offset": 79, "event": "message_consumed", "timestamp": "2025-12-26T12:51:02.012910Z", "level": "info"}
+MESSAGE #137 RECEIVED
+   Action ID: 3bfc3aee-8838-4384-b61d-db2e97f876e7
+   Action Type: DELINQUENT_NOTICE
+   Target System: lob
+   Partition: 2
+   Offset: 22
+   Idempotency Key: d08c86783f1ce6ca...
+   Action Data:
+       • loan_id: 202
+       • email: user2@gmail.com
+
+{"action_id": "3bfc3aee-8838-4384-b61d-db2e97f876e7", "action_type": "DELINQUENT_NOTICE", "partition": 2, "offset": 22, "event": "message_consumed", "timestamp": "2025-12-26T12:51:02.015940Z", "level": "info"}
+MESSAGE #138 RECEIVED
+   Action ID: 97d5eb74-446d-470f-b9cd-56c845f2838a
+   Action Type: DELINQUENT_NOTICE
+   Target System: lob
+   Partition: 2
+   Offset: 23
+   Idempotency Key: 21c9324b431471ef...
+   Action Data:
+       • loan_id: 203
+       • email: user3@gmail.com
+
+{"action_id": "97d5eb74-446d-470f-b9cd-56c845f2838a", "action_type": "DELINQUENT_NOTICE", "partition": 2, "offset": 23, "event": "message_consumed", "timestamp": "2025-12-26T12:51:02.020069Z", "level": "info"}
+MESSAGE #139 RECEIVED
+   Action ID: 0603e45b-d768-4460-b326-e2e997a69bba
+   Action Type: DELINQUENT_NOTICE
+   Target System: lob
+   Partition: 0
+   Offset: 80
+   Idempotency Key: 1d98cdd4edbf0204...
+   Action Data:
+       • loan_id: 204
+       • email: user4@gmail.com
+
+{"action_id": "0603e45b-d768-4460-b326-e2e997a69bba", "action_type": "DELINQUENT_NOTICE", "partition": 0, "offset": 80, "event": "message_consumed", "timestamp": "2025-12-26T12:51:02.026957Z", "level": "info"}
+MESSAGE #140 RECEIVED
+   Action ID: 03a5cde2-c90c-42ff-ae0a-0b682b05504b
+   Action Type: DELINQUENT_NOTICE
+   Target System: lob
+   Partition: 0
+   Offset: 81
+   Idempotency Key: 64d53fd142ebd622...
+   Action Data:
+       • loan_id: 205
+       • email: user5@gmail.com
+
+{"action_id": "03a5cde2-c90c-42ff-ae0a-0b682b05504b", "action_type": "DELINQUENT_NOTICE", "partition": 0, "offset": 81, "event": "message_consumed", "timestamp": "2025-12-26T12:51:02.030753Z", "level": "info"}
+MESSAGE #141 RECEIVED
+   Action ID: ae97fab1-8350-4905-a42f-7e0135f22197
+   Action Type: DELINQUENT_NOTICE
+   Target System: lob
+   Partition: 2
+   Offset: 24
+   Idempotency Key: cbc0f82d9c2af197...
+   Action Data:
+       • loan_id: 206
+       • email: user6@gmail.com
+
+{"action_id": "ae97fab1-8350-4905-a42f-7e0135f22197", "action_type": "DELINQUENT_NOTICE", "partition": 2, "offset": 24, "event": "message_consumed", "timestamp": "2025-12-26T12:51:02.032469Z", "level": "info"}
+MESSAGE #142 RECEIVED
+   Action ID: 12c54fcb-c443-4814-8ed2-d10ea07ce52d
+   Action Type: DELINQUENT_NOTICE
+   Target System: lob
+   Partition: 1
+   Offset: 34
+   Idempotency Key: 20ee45cb161ae971...
+   Action Data:
+       • loan_id: 207
+       • email: user7@gmail.com
+
+{"action_id": "12c54fcb-c443-4814-8ed2-d10ea07ce52d", "action_type": "DELINQUENT_NOTICE", "partition": 1, "offset": 34, "event": "message_consumed", "timestamp": "2025-12-26T12:51:02.035516Z", "level": "info"}
+MESSAGE #143 RECEIVED
+   Action ID: 0f1dc448-6283-4f20-8bde-3e24c3b794b4
+   Action Type: DELINQUENT_NOTICE
+   Target System: lob
+   Partition: 2
+   Offset: 25
+   Idempotency Key: f359b34acbf0f15e...
+   Action Data:
+       • loan_id: 208
+       • email: user8@gmail.com
+
+{"action_id": "0f1dc448-6283-4f20-8bde-3e24c3b794b4", "action_type": "DELINQUENT_NOTICE", "partition": 2, "offset": 25, "event": "message_consumed", "timestamp": "2025-12-26T12:51:02.037237Z", "level": "info"}
+MESSAGE #144 RECEIVED
+   Action ID: 228e4ee8-2f41-4b46-9f18-fd741b26c519
+   Action Type: DELINQUENT_NOTICE
+   Target System: lob
+   Partition: 2
+   Offset: 26
+   Idempotency Key: a59e67916c105a49...
+   Action Data:
+       • loan_id: 209
+       • email: user9@gmail.com
+
+{"action_id": "228e4ee8-2f41-4b46-9f18-fd741b26c519", "action_type": "DELINQUENT_NOTICE", "partition": 2, "offset": 26, "event": "message_consumed", "timestamp": "2025-12-26T12:51:02.039327Z", "level": "info"}
+MESSAGE #145 RECEIVED
+   Action ID: 7193fd2e-68d7-4331-980f-08b1393aeed4
+   Action Type: DELINQUENT_NOTICE
+   Target System: lob
+   Partition: 2
+   Offset: 27
+   Idempotency Key: e22e558787e3d56d...
+   Action Data:
+       • loan_id: 300
+       • email: user0@gmail.com
+
+{"action_id": "7193fd2e-68d7-4331-980f-08b1393aeed4", "action_type": "DELINQUENT_NOTICE", "partition": 2, "offset": 27, "event": "message_consumed", "timestamp": "2025-12-26T13:09:12.426575Z", "level": "info"}
+MESSAGE #146 RECEIVED
+   Action ID: 81e564e4-20a2-4b86-87b7-681fb5ac22ba
+   Action Type: DELINQUENT_NOTICE
+   Target System: lob
+   Partition: 1
+   Offset: 35
+   Idempotency Key: 144e69e793755e42...
+   Action Data:
+       • loan_id: 301
+       • email: user1@gmail.com
+
+{"action_id": "81e564e4-20a2-4b86-87b7-681fb5ac22ba", "action_type": "DELINQUENT_NOTICE", "partition": 1, "offset": 35, "event": "message_consumed", "timestamp": "2025-12-26T13:09:12.431490Z", "level": "info"}
+MESSAGE #147 RECEIVED
+   Action ID: e74c3357-3fd4-49c7-8fc4-e06c23311f53
+   Action Type: DELINQUENT_NOTICE
+   Target System: lob
+   Partition: 1
+   Offset: 36
+   Idempotency Key: bb342e7008ef2060...
+   Action Data:
+       • loan_id: 302
+       • email: user2@gmail.com
+
+{"action_id": "e74c3357-3fd4-49c7-8fc4-e06c23311f53", "action_type": "DELINQUENT_NOTICE", "partition": 1, "offset": 36, "event": "message_consumed", "timestamp": "2025-12-26T13:09:12.437996Z", "level": "info"}
+MESSAGE #148 RECEIVED
+   Action ID: 43dd3a33-0d87-4077-bc8c-6710bac6fc88
+   Action Type: DELINQUENT_NOTICE
+   Target System: lob
+   Partition: 2
+   Offset: 28
+   Idempotency Key: 718cbad172bf0bd7...
+   Action Data:
+       • loan_id: 303
+       • email: user3@gmail.com
+
+{"action_id": "43dd3a33-0d87-4077-bc8c-6710bac6fc88", "action_type": "DELINQUENT_NOTICE", "partition": 2, "offset": 28, "event": "message_consumed", "timestamp": "2025-12-26T13:09:12.446983Z", "level": "info"}
+MESSAGE #149 RECEIVED
+   Action ID: ef9c07b4-97c1-4229-a3b1-ea58aef15d55
+   Action Type: DELINQUENT_NOTICE
+   Target System: lob
+   Partition: 1
+   Offset: 37
+   Idempotency Key: c2d100911e043d9e...
+   Action Data:
+       • loan_id: 304
+       • email: user4@gmail.com
+
+{"action_id": "ef9c07b4-97c1-4229-a3b1-ea58aef15d55", "action_type": "DELINQUENT_NOTICE", "partition": 1, "offset": 37, "event": "message_consumed", "timestamp": "2025-12-26T13:09:12.454215Z", "level": "info"}
+MESSAGE #150 RECEIVED
+   Action ID: a80ea682-a32c-491d-87ce-22474e92875f
+   Action Type: DELINQUENT_NOTICE
+   Target System: lob
+   Partition: 2
+   Offset: 29
+   Idempotency Key: b7a938c2a3424040...
+   Action Data:
+       • loan_id: 305
+       • email: user5@gmail.com
+
+{"action_id": "a80ea682-a32c-491d-87ce-22474e92875f", "action_type": "DELINQUENT_NOTICE", "partition": 2, "offset": 29, "event": "message_consumed", "timestamp": "2025-12-26T13:09:12.459352Z", "level": "info"}
+MESSAGE #151 RECEIVED
+   Action ID: b5f25b2c-ddcd-470a-ab88-5cc08de04bf9
+   Action Type: DELINQUENT_NOTICE
+   Target System: lob
+   Partition: 0
+   Offset: 82
+   Idempotency Key: a9d4a53482747edd...
+   Action Data:
+       • loan_id: 306
+       • email: user6@gmail.com
+
+{"action_id": "b5f25b2c-ddcd-470a-ab88-5cc08de04bf9", "action_type": "DELINQUENT_NOTICE", "partition": 0, "offset": 82, "event": "message_consumed", "timestamp": "2025-12-26T13:09:12.463356Z", "level": "info"}
+MESSAGE #152 RECEIVED
+   Action ID: 031322b7-2016-4f6c-8313-435e33c129bd
+   Action Type: DELINQUENT_NOTICE
+   Target System: lob
+   Partition: 1
+   Offset: 38
+   Idempotency Key: e3e223b0ae264c04...
+   Action Data:
+       • loan_id: 307
+       • email: user7@gmail.com
+
+{"action_id": "031322b7-2016-4f6c-8313-435e33c129bd", "action_type": "DELINQUENT_NOTICE", "partition": 1, "offset": 38, "event": "message_consumed", "timestamp": "2025-12-26T13:09:12.467843Z", "level": "info"}
+MESSAGE #153 RECEIVED
+   Action ID: c7d2f929-902e-49a6-87b7-7a7bbf71e73f
+   Action Type: DELINQUENT_NOTICE
+   Target System: lob
+   Partition: 1
+   Offset: 39
+   Idempotency Key: 38ba50e163210585...
+   Action Data:
+       • loan_id: 308
+       • email: user8@gmail.com
+
+{"action_id": "c7d2f929-902e-49a6-87b7-7a7bbf71e73f", "action_type": "DELINQUENT_NOTICE", "partition": 1, "offset": 39, "event": "message_consumed", "timestamp": "2025-12-26T13:09:12.484056Z", "level": "info"}
+MESSAGE #154 RECEIVED
+   Action ID: 4c773673-d9d4-4794-bd3c-b8f740c292ef
+   Action Type: DELINQUENT_NOTICE
+   Target System: lob
+   Partition: 0
+   Offset: 83
+   Idempotency Key: f568a97d05a758b8...
+   Action Data:
+       • loan_id: 309
+       • email: user9@gmail.com
+
+{"action_id": "4c773673-d9d4-4794-bd3c-b8f740c292ef", "action_type": "DELINQUENT_NOTICE", "partition": 0, "offset": 83, "event": "message_consumed", "timestamp": "2025-12-26T13:09:12.486834Z", "level": "info"}
+MESSAGE #155 RECEIVED
+   Action ID: 0f275585-3b88-4956-8162-abf902fc2252
+   Action Type: DELINQUENT_NOTICE
+   Target System: lob
+   Partition: 0
+   Offset: 84
+   Idempotency Key: c149f72d345f59d1...
+   Action Data:
+       • loan_id: 400
+       • email: user0@gmail.com
+
+{"action_id": "0f275585-3b88-4956-8162-abf902fc2252", "action_type": "DELINQUENT_NOTICE", "partition": 0, "offset": 84, "event": "message_consumed", "timestamp": "2025-12-26T13:41:53.632280Z", "level": "info"}
+MESSAGE #156 RECEIVED
+   Action ID: 13a13465-42c3-4544-8ccc-efe26419b656
+   Action Type: DELINQUENT_NOTICE
+   Target System: lob
+   Partition: 0
+   Offset: 85
+   Idempotency Key: 5983371554121dd0...
+   Action Data:
+       • loan_id: 401
+       • email: user1@gmail.com
+
+{"action_id": "13a13465-42c3-4544-8ccc-efe26419b656", "action_type": "DELINQUENT_NOTICE", "partition": 0, "offset": 85, "event": "message_consumed", "timestamp": "2025-12-26T13:41:53.636101Z", "level": "info"}
+MESSAGE #157 RECEIVED
+   Action ID: 4a37dc36-5bf2-4fa6-ab8f-2b1e832acf6a
+   Action Type: DELINQUENT_NOTICE
+   Target System: lob
+   Partition: 0
+   Offset: 86
+   Idempotency Key: 276e18a1758014f9...
+   Action Data:
+       • loan_id: 402
+       • email: user2@gmail.com
+
+{"action_id": "4a37dc36-5bf2-4fa6-ab8f-2b1e832acf6a", "action_type": "DELINQUENT_NOTICE", "partition": 0, "offset": 86, "event": "message_consumed", "timestamp": "2025-12-26T13:41:53.638940Z", "level": "info"}
+MESSAGE #158 RECEIVED
+   Action ID: 716ea5f1-de8e-4ec4-b152-89eb6c8a89b9
+   Action Type: DELINQUENT_NOTICE
+   Target System: lob
+   Partition: 1
+   Offset: 40
+   Idempotency Key: 7b324a2a82bff4c2...
+   Action Data:
+       • loan_id: 403
+       • email: user3@gmail.com
+
+{"action_id": "716ea5f1-de8e-4ec4-b152-89eb6c8a89b9", "action_type": "DELINQUENT_NOTICE", "partition": 1, "offset": 40, "event": "message_consumed", "timestamp": "2025-12-26T13:41:53.644385Z", "level": "info"}
+MESSAGE #159 RECEIVED
+   Action ID: ad1d7f45-85e0-4241-8236-9dab4b5d76b9
+   Action Type: DELINQUENT_NOTICE
+   Target System: lob
+   Partition: 2
+   Offset: 30
+   Idempotency Key: ad02b1af190c9795...
+   Action Data:
+       • loan_id: 404
+       • email: user4@gmail.com
+
+{"action_id": "ad1d7f45-85e0-4241-8236-9dab4b5d76b9", "action_type": "DELINQUENT_NOTICE", "partition": 2, "offset": 30, "event": "message_consumed", "timestamp": "2025-12-26T13:41:53.648969Z", "level": "info"}
+MESSAGE #160 RECEIVED
+   Action ID: fcc396f4-4632-493f-80b6-c9dde9083a79
+   Action Type: DELINQUENT_NOTICE
+   Target System: lob
+   Partition: 0
+   Offset: 87
+   Idempotency Key: 4159e2255617b9bd...
+   Action Data:
+       • loan_id: 405
+       • email: user5@gmail.com
+
+{"action_id": "fcc396f4-4632-493f-80b6-c9dde9083a79", "action_type": "DELINQUENT_NOTICE", "partition": 0, "offset": 87, "event": "message_consumed", "timestamp": "2025-12-26T13:41:53.653404Z", "level": "info"}
+MESSAGE #161 RECEIVED
+   Action ID: 308aa6b2-34be-42db-a28b-17508112c64a
+   Action Type: DELINQUENT_NOTICE
+   Target System: lob
+   Partition: 0
+   Offset: 88
+   Idempotency Key: a1534207ff0864fa...
+   Action Data:
+       • loan_id: 406
+       • email: user6@gmail.com
+
+{"action_id": "308aa6b2-34be-42db-a28b-17508112c64a", "action_type": "DELINQUENT_NOTICE", "partition": 0, "offset": 88, "event": "message_consumed", "timestamp": "2025-12-26T13:41:53.656794Z", "level": "info"}
+MESSAGE #162 RECEIVED
+   Action ID: 27685a22-a467-4d2b-94fe-a93e24e83a6d
+   Action Type: DELINQUENT_NOTICE
+   Target System: lob
+   Partition: 2
+   Offset: 31
+   Idempotency Key: 73be6a3c1ce91ed0...
+   Action Data:
+       • loan_id: 407
+       • email: user7@gmail.com
+
+{"action_id": "27685a22-a467-4d2b-94fe-a93e24e83a6d", "action_type": "DELINQUENT_NOTICE", "partition": 2, "offset": 31, "event": "message_consumed", "timestamp": "2025-12-26T13:41:53.659000Z", "level": "info"}
+MESSAGE #163 RECEIVED
+   Action ID: 3edeb050-f4f6-44d9-ae79-df7af9c0a513
+   Action Type: DELINQUENT_NOTICE
+   Target System: lob
+   Partition: 1
+   Offset: 41
+   Idempotency Key: bb39886a8d480052...
+   Action Data:
+       • loan_id: 408
+       • email: user8@gmail.com
+
+{"action_id": "3edeb050-f4f6-44d9-ae79-df7af9c0a513", "action_type": "DELINQUENT_NOTICE", "partition": 1, "offset": 41, "event": "message_consumed", "timestamp": "2025-12-26T13:41:53.666665Z", "level": "info"}
+MESSAGE #164 RECEIVED
+   Action ID: 1f8cbafc-6c33-4a8c-ba27-24bf70c811e9
+   Action Type: DELINQUENT_NOTICE
+   Target System: lob
+   Partition: 2
+   Offset: 32
+   Idempotency Key: 484be3dc5d79cab7...
+   Action Data:
+       • loan_id: 409
+       • email: user9@gmail.com
+
+{"action_id": "1f8cbafc-6c33-4a8c-ba27-24bf70c811e9", "action_type": "DELINQUENT_NOTICE", "partition": 2, "offset": 32, "event": "message_consumed", "timestamp": "2025-12-26T13:41:53.670570Z", "level": "info"}
+%5|1766758788.424|REQTMOUT|test-consumer-group-consumer#consumer-1| [thrd:localhost:9092/1]: localhost:9092/1: Timed out FetchRequest in flight (after 2181775ms, timeout #0)
+%4|1766758788.424|REQTMOUT|test-consumer-group-consumer#consumer-1| [thrd:localhost:9092/1]: localhost:9092/1: Timed out 1 in-flight, 0 retry-queued, 0 out-queue, 0 partially-sent requests
+%4|1766758788.425|SESSTMOUT|test-consumer-group-consumer#consumer-1| [thrd:main]: Consumer group session timed out (in join-state steady) after 2182774 ms without a successful response from the group coordinator (broker 1, last error was Success): revoking assignment and rejoining group
+%5|1766769974.970|REQTMOUT|test-consumer-group-consumer#consumer-1| [thrd:GroupCoordinator]: GroupCoordinator/1: Timed out JoinGroupRequest in flight (after 11186051ms, timeout #0)
+%4|1766769974.988|REQTMOUT|test-consumer-group-consumer#consumer-1| [thrd:GroupCoordinator]: GroupCoordinator/1: Timed out 1 in-flight, 0 retry-queued, 0 out-queue, 0 partially-sent requests
+%5|1766775734.078|REQTMOUT|test-consumer-group-consumer#consumer-1| [thrd:localhost:9092/1]: localhost:9092/1: Timed out FetchRequest in flight (after 5507548ms, timeout #0)
+%4|1766775734.078|REQTMOUT|test-consumer-group-consumer#consumer-1| [thrd:localhost:9092/1]: localhost:9092/1: Timed out 1 in-flight, 0 retry-queued, 0 out-queue, 0 partially-sent requests
+%4|1766775734.078|SESSTMOUT|test-consumer-group-consumer#consumer-1| [thrd:main]: Consumer group session timed out (in join-state steady) after 5507922 ms without a successful response from the group coordinator (broker 1, last error was Success): revoking assignment and rejoining group
+%5|1766799916.871|REQTMOUT|test-consumer-group-consumer#consumer-1| [thrd:GroupCoordinator]: GroupCoordinator/1: Timed out JoinGroupRequest in flight (after 24182095ms, timeout #0)
+%4|1766799916.871|REQTMOUT|test-consumer-group-consumer#consumer-1| [thrd:GroupCoordinator]: GroupCoordinator/1: Timed out 1 in-flight, 0 retry-queued, 0 out-queue, 0 partially-sent requests
+%5|1766824451.446|REQTMOUT|test-consumer-group-consumer#consumer-1| [thrd:GroupCoordinator]: GroupCoordinator/1: Timed out JoinGroupRequest in flight (after 24542984ms, timeout #0)
+%4|1766824451.500|REQTMOUT|test-consumer-group-consumer#consumer-1| [thrd:GroupCoordinator]: GroupCoordinator/1: Timed out 1 in-flight, 0 retry-queued, 0 out-queue, 0 partially-sent requests
+%4|1766829292.232|SESSTMOUT|test-consumer-group-consumer#consumer-1| [thrd:main]: Consumer group session timed out (in join-state steady) after 370846 ms without a successful response from the group coordinator (broker 1, last error was Success): revoking assignment and rejoining group
+%5|1766829292.232|REQTMOUT|test-consumer-group-consumer#consumer-1| [thrd:localhost:9092/1]: localhost:9092/1: Timed out FetchRequest in flight (after 369768ms, timeout #0)
+%4|1766829292.232|REQTMOUT|test-consumer-group-consumer#consumer-1| [thrd:localhost:9092/1]: localhost:9092/1: Timed out 1 in-flight, 0 retry-queued, 0 out-queue, 0 partially-sent requests
+%4|1766829502.307|SESSTMOUT|test-consumer-group-consumer#consumer-1| [thrd:main]: Consumer group session timed out (in join-state steady) after 52468 ms without a successful response from the group coordinator (broker 1, last error was Success): revoking assignment and rejoining group
+%5|1766832049.970|REQTMOUT|test-consumer-group-consumer#consumer-1| [thrd:localhost:9092/1]: localhost:9092/1: Timed out FetchRequest in flight (after 489329ms, timeout #0)
+%4|1766832049.970|REQTMOUT|test-consumer-group-consumer#consumer-1| [thrd:localhost:9092/1]: localhost:9092/1: Timed out 1 in-flight, 0 retry-queued, 0 out-queue, 0 partially-sent requests
+%4|1766832049.970|SESSTMOUT|test-consumer-group-consumer#consumer-1| [thrd:main]: Consumer group session timed out (in join-state steady) after 490656 ms without a successful response from the group coordinator (broker 1, last error was Success): revoking assignment and rejoining group
+%4|1766835312.719|SESSTMOUT|test-consumer-group-consumer#consumer-1| [thrd:main]: Consumer group session timed out (in join-state steady) after 1567928 ms without a successful response from the group coordinator (broker 1, last error was Success): revoking assignment and rejoining group
+%4|1766839807.965|SESSTMOUT|test-consumer-group-consumer#consumer-1| [thrd:main]: Consumer group session timed out (in join-state steady) after 511659 ms without a successful response from the group coordinator (broker 1, last error was Success): revoking assignment and rejoining group
+%5|1766839807.973|REQTMOUT|test-consumer-group-consumer#consumer-1| [thrd:localhost:9092/1]: localhost:9092/1: Timed out FetchRequest in flight (after 510213ms, timeout #0)
+%4|1766839807.973|REQTMOUT|test-consumer-group-consumer#consumer-1| [thrd:localhost:9092/1]: localhost:9092/1: Timed out 1 in-flight, 0 retry-queued, 0 out-queue, 0 partially-sent requests
+%4|1766845140.836|SESSTMOUT|test-consumer-group-consumer#consumer-1| [thrd:main]: Consumer group session timed out (in join-state steady) after 1058774 ms without a successful response from the group coordinator (broker 1, last error was Success): revoking assignment and rejoining group
+%5|1766845140.843|REQTMOUT|test-consumer-group-consumer#consumer-1| [thrd:localhost:9092/1]: localhost:9092/1: Timed out FetchRequest in flight (after 1057869ms, timeout #0)
+%4|1766845140.845|REQTMOUT|test-consumer-group-consumer#consumer-1| [thrd:localhost:9092/1]: localhost:9092/1: Timed out 1 in-flight, 0 retry-queued, 0 out-queue, 0 partially-sent requests
+%5|1766847749.731|REQTMOUT|test-consumer-group-consumer#consumer-1| [thrd:localhost:9092/1]: localhost:9092/1: Timed out FetchRequest in flight (after 1730526ms, timeout #0)
+%4|1766847749.731|REQTMOUT|test-consumer-group-consumer#consumer-1| [thrd:localhost:9092/1]: localhost:9092/1: Timed out 1 in-flight, 0 retry-queued, 0 out-queue, 0 partially-sent requests
+%4|1766847749.731|SESSTMOUT|test-consumer-group-consumer#consumer-1| [thrd:main]: Consumer group session timed out (in join-state steady) after 1731566 ms without a successful response from the group coordinator (broker 1, last error was Success): revoking assignment and rejoining group
+%5|1766850037.328|REQTMOUT|test-consumer-group-consumer#consumer-1| [thrd:GroupCoordinator]: GroupCoordinator/1: Timed out JoinGroupRequest in flight (after 2286739ms, timeout #0)
+%4|1766850037.328|REQTMOUT|test-consumer-group-consumer#consumer-1| [thrd:GroupCoordinator]: GroupCoordinator/1: Timed out 1 in-flight, 0 retry-queued, 0 out-queue, 0 partially-sent requests
+%4|1766859036.727|SESSTMOUT|test-consumer-group-consumer#consumer-1| [thrd:main]: Consumer group session timed out (in join-state steady) after 3140298 ms without a successful response from the group coordinator (broker 1, last error was Success): revoking assignment and rejoining group
+%5|1766859036.785|REQTMOUT|test-consumer-group-consumer#consumer-1| [thrd:localhost:9092/1]: localhost:9092/1: Timed out FetchRequest in flight (after 3139796ms, timeout #0)
+%4|1766859036.785|REQTMOUT|test-consumer-group-consumer#consumer-1| [thrd:localhost:9092/1]: localhost:9092/1: Timed out 1 in-flight, 0 retry-queued, 0 out-queue, 0 partially-sent requests
+%4|1766863762.128|SESSTMOUT|test-consumer-group-consumer#consumer-1| [thrd:main]: Consumer group session timed out (in join-state steady) after 447256 ms without a successful response from the group coordinator (broker 1, last error was Success): revoking assignment and rejoining group
+%4|1766898663.563|SESSTMOUT|test-consumer-group-consumer#consumer-1| [thrd:main]: Consumer group session timed out (in join-state steady) after 30004370 ms without a successful response from the group coordinator (broker 1, last error was Success): revoking assignment and rejoining group
+%5|1766898663.563|REQTMOUT|test-consumer-group-consumer#consumer-1| [thrd:localhost:9092/1]: localhost:9092/1: Timed out FetchRequest in flight (after 30004215ms, timeout #0)
+%4|1766898663.564|REQTMOUT|test-consumer-group-consumer#consumer-1| [thrd:localhost:9092/1]: localhost:9092/1: Timed out 1 in-flight, 0 retry-queued, 0 out-queue, 0 partially-sent requests
+%5|1766898674.624|REQTMOUT|test-consumer-group-consumer#consumer-1| [thrd:localhost:9092/1]: localhost:9092/1: Timed out ApiVersionRequest in flight (after 10581ms, timeout #0)
+%4|1766898674.631|FAIL|test-consumer-group-consumer#consumer-1| [thrd:localhost:9092/1]: localhost:9092/1: ApiVersionRequest failed: Local: Timed out: probably due to broker version < 0.10 (see api.version.request configuration) (after 10588ms in state APIVERSION_QUERY)
+%4|1766898674.632|REQTMOUT|test-consumer-group-consumer#consumer-1| [thrd:localhost:9092/1]: localhost:9092/1: Timed out 1 in-flight, 0 retry-queued, 0 out-queue, 0 partially-sent requests
+%5|1766898685.103|REQTMOUT|test-consumer-group-consumer#consumer-1| [thrd:localhost:9092/1]: localhost:9092/1: Timed out ApiVersionRequest in flight (after 10191ms, timeout #0)
+%4|1766898685.104|FAIL|test-consumer-group-consumer#consumer-1| [thrd:localhost:9092/1]: localhost:9092/1: ApiVersionRequest failed: Local: Timed out: probably due to broker version < 0.10 (see api.version.request configuration) (after 10200ms in state APIVERSION_QUERY, 1 identical error(s) suppressed)
+%4|1766898685.104|REQTMOUT|test-consumer-group-consumer#consumer-1| [thrd:localhost:9092/1]: localhost:9092/1: Timed out 1 in-flight, 0 retry-queued, 0 out-queue, 0 partially-sent requests
+%5|1766898699.548|REQTMOUT|test-consumer-group-consumer#consumer-1| [thrd:localhost:9092/1]: localhost:9092/1: Timed out ApiVersionRequest in flight (after 10118ms, timeout #0)
+%4|1766898700.380|REQTMOUT|test-consumer-group-consumer#consumer-1| [thrd:localhost:9092/1]: localhost:9092/1: Timed out 1 in-flight, 0 retry-queued, 0 out-queue, 0 partially-sent requests
+%5|1766898711.907|REQTMOUT|test-consumer-group-consumer#consumer-1| [thrd:localhost:9092/1]: localhost:9092/1: Timed out ApiVersionRequest in flight (after 10229ms, timeout #0)
+%4|1766898711.908|REQTMOUT|test-consumer-group-consumer#consumer-1| [thrd:localhost:9092/1]: localhost:9092/1: Timed out 1 in-flight, 0 retry-queued, 0 out-queue, 0 partially-sent requests
+%5|1766898714.428|REQTMOUT|test-consumer-group-consumer#consumer-1| [thrd:localhost:9092/bootstrap]: localhost:9092/bootstrap: Timed out ApiVersionRequest in flight (after 10984ms, timeout #0)
+%4|1766898714.429|FAIL|test-consumer-group-consumer#consumer-1| [thrd:localhost:9092/bootstrap]: localhost:9092/bootstrap: ApiVersionRequest failed: Local: Timed out: probably due to broker version < 0.10 (see api.version.request configuration) (after 11007ms in state APIVERSION_QUERY)
+%4|1766898714.429|REQTMOUT|test-consumer-group-consumer#consumer-1| [thrd:localhost:9092/bootstrap]: localhost:9092/bootstrap: Timed out 1 in-flight, 0 retry-queued, 0 out-queue, 0 partially-sent requests
+%5|1766898722.604|REQTMOUT|test-consumer-group-consumer#consumer-1| [thrd:localhost:9092/1]: localhost:9092/1: Timed out ApiVersionRequest in flight (after 10317ms, timeout #0)
+%4|1766898722.604|FAIL|test-consumer-group-consumer#consumer-1| [thrd:localhost:9092/1]: localhost:9092/1: ApiVersionRequest failed: Local: Timed out: probably due to broker version < 0.10 (see api.version.request configuration) (after 10317ms in state APIVERSION_QUERY, 3 identical error(s) suppressed)
+%4|1766898722.605|REQTMOUT|test-consumer-group-consumer#consumer-1| [thrd:localhost:9092/1]: localhost:9092/1: Timed out 1 in-flight, 0 retry-queued, 0 out-queue, 0 partially-sent requests
+%5|1766898725.780|REQTMOUT|test-consumer-group-consumer#consumer-1| [thrd:localhost:9092/bootstrap]: localhost:9092/bootstrap: Timed out ApiVersionRequest in flight (after 11042ms, timeout #0)
+%4|1766898725.781|FAIL|test-consumer-group-consumer#consumer-1| [thrd:localhost:9092/bootstrap]: localhost:9092/bootstrap: ApiVersionRequest failed: Local: Timed out: probably due to broker version < 0.10 (see api.version.request configuration) (after 11043ms in state APIVERSION_QUERY, 1 identical error(s) suppressed)
+%4|1766898725.781|REQTMOUT|test-consumer-group-consumer#consumer-1| [thrd:localhost:9092/bootstrap]: localhost:9092/bootstrap: Timed out 1 in-flight, 0 retry-queued, 0 out-queue, 0 partially-sent requests
+%5|1766898733.727|REQTMOUT|test-consumer-group-consumer#consumer-1| [thrd:localhost:9092/1]: localhost:9092/1: Timed out ApiVersionRequest in flight (after 10788ms, timeout #0)
+%4|1766898733.728|REQTMOUT|test-consumer-group-consumer#consumer-1| [thrd:localhost:9092/1]: localhost:9092/1: Timed out 1 in-flight, 0 retry-queued, 0 out-queue, 0 partially-sent requests
+%5|1766898736.663|REQTMOUT|test-consumer-group-consumer#consumer-1| [thrd:localhost:9092/bootstrap]: localhost:9092/bootstrap: Timed out ApiVersionRequest in flight (after 10771ms, timeout #0)
+%4|1766898736.708|REQTMOUT|test-consumer-group-consumer#consumer-1| [thrd:localhost:9092/bootstrap]: localhost:9092/bootstrap: Timed out 1 in-flight, 0 retry-queued, 0 out-queue, 0 partially-sent requests
+%5|1766898744.696|REQTMOUT|test-consumer-group-consumer#consumer-1| [thrd:localhost:9092/1]: localhost:9092/1: Timed out ApiVersionRequest in flight (after 10630ms, timeout #0)
+%4|1766898744.697|REQTMOUT|test-consumer-group-consumer#consumer-1| [thrd:localhost:9092/1]: localhost:9092/1: Timed out 1 in-flight, 0 retry-queued, 0 out-queue, 0 partially-sent requests
+%5|1766898747.619|REQTMOUT|test-consumer-group-consumer#consumer-1| [thrd:localhost:9092/bootstrap]: localhost:9092/bootstrap: Timed out ApiVersionRequest in flight (after 10705ms, timeout #0)
+%4|1766898747.620|REQTMOUT|test-consumer-group-consumer#consumer-1| [thrd:localhost:9092/bootstrap]: localhost:9092/bootstrap: Timed out 1 in-flight, 0 retry-queued, 0 out-queue, 0 partially-sent requests
+%5|1766898755.513|REQTMOUT|test-consumer-group-consumer#consumer-1| [thrd:localhost:9092/1]: localhost:9092/1: Timed out ApiVersionRequest in flight (after 10463ms, timeout #0)
+%4|1766898755.514|FAIL|test-consumer-group-consumer#consumer-1| [thrd:localhost:9092/1]: localhost:9092/1: ApiVersionRequest failed: Local: Timed out: probably due to broker version < 0.10 (see api.version.request configuration) (after 10464ms in state APIVERSION_QUERY, 3 identical error(s) suppressed)
+%4|1766898755.515|REQTMOUT|test-consumer-group-consumer#consumer-1| [thrd:localhost:9092/1]: localhost:9092/1: Timed out 1 in-flight, 0 retry-queued, 0 out-queue, 0 partially-sent requests
+%5|1766898758.361|REQTMOUT|test-consumer-group-consumer#consumer-1| [thrd:localhost:9092/bootstrap]: localhost:9092/bootstrap: Timed out ApiVersionRequest in flight (after 10601ms, timeout #0)
+%4|1766898758.366|FAIL|test-consumer-group-consumer#consumer-1| [thrd:localhost:9092/bootstrap]: localhost:9092/bootstrap: ApiVersionRequest failed: Local: Timed out: probably due to broker version < 0.10 (see api.version.request configuration) (after 10607ms in state APIVERSION_QUERY, 3 identical error(s) suppressed)
+%4|1766898758.472|REQTMOUT|test-consumer-group-consumer#consumer-1| [thrd:localhost:9092/bootstrap]: localhost:9092/bootstrap: Timed out 1 in-flight, 0 retry-queued, 0 out-queue, 0 partially-sent requests
+%5|1766898766.237|REQTMOUT|test-consumer-group-consumer#consumer-1| [thrd:localhost:9092/1]: localhost:9092/1: Timed out ApiVersionRequest in flight (after 10585ms, timeout #0)
+%4|1766898766.238|REQTMOUT|test-consumer-group-consumer#consumer-1| [thrd:localhost:9092/1]: localhost:9092/1: Timed out 1 in-flight, 0 retry-queued, 0 out-queue, 0 partially-sent requests
+%5|1766898769.142|REQTMOUT|test-consumer-group-consumer#consumer-1| [thrd:localhost:9092/bootstrap]: localhost:9092/bootstrap: Timed out ApiVersionRequest in flight (after 10527ms, timeout #0)
+%4|1766898769.143|REQTMOUT|test-consumer-group-consumer#consumer-1| [thrd:localhost:9092/bootstrap]: localhost:9092/bootstrap: Timed out 1 in-flight, 0 retry-queued, 0 out-queue, 0 partially-sent requests
+%5|1766898777.020|REQTMOUT|test-consumer-group-consumer#consumer-1| [thrd:localhost:9092/1]: localhost:9092/1: Timed out ApiVersionRequest in flight (after 10446ms, timeout #0)
+%4|1766898777.021|REQTMOUT|test-consumer-group-consumer#consumer-1| [thrd:localhost:9092/1]: localhost:9092/1: Timed out 1 in-flight, 0 retry-queued, 0 out-queue, 0 partially-sent requests
+%5|1766898779.750|REQTMOUT|test-consumer-group-consumer#consumer-1| [thrd:localhost:9092/bootstrap]: localhost:9092/bootstrap: Timed out ApiVersionRequest in flight (after 10486ms, timeout #0)
+%4|1766898779.752|REQTMOUT|test-consumer-group-consumer#consumer-1| [thrd:localhost:9092/bootstrap]: localhost:9092/bootstrap: Timed out 1 in-flight, 0 retry-queued, 0 out-queue, 0 partially-sent requests
+%5|1766898787.793|REQTMOUT|test-consumer-group-consumer#consumer-1| [thrd:localhost:9092/1]: localhost:9092/1: Timed out ApiVersionRequest in flight (after 10607ms, timeout #0)
+%4|1766898787.794|FAIL|test-consumer-group-consumer#consumer-1| [thrd:localhost:9092/1]: localhost:9092/1: ApiVersionRequest failed: Local: Timed out: probably due to broker version < 0.10 (see api.version.request configuration) (after 10607ms in state APIVERSION_QUERY, 3 identical error(s) suppressed)
+%4|1766898787.794|REQTMOUT|test-consumer-group-consumer#consumer-1| [thrd:localhost:9092/1]: localhost:9092/1: Timed out 1 in-flight, 0 retry-queued, 0 out-queue, 0 partially-sent requests
+%5|1766898790.743|REQTMOUT|test-consumer-group-consumer#consumer-1| [thrd:localhost:9092/bootstrap]: localhost:9092/bootstrap: Timed out ApiVersionRequest in flight (after 10798ms, timeout #0)
+%4|1766898790.743|FAIL|test-consumer-group-consumer#consumer-1| [thrd:localhost:9092/bootstrap]: localhost:9092/bootstrap: ApiVersionRequest failed: Local: Timed out: probably due to broker version < 0.10 (see api.version.request configuration) (after 10799ms in state APIVERSION_QUERY, 3 identical error(s) suppressed)
+%4|1766898790.744|REQTMOUT|test-consumer-group-consumer#consumer-1| [thrd:localhost:9092/bootstrap]: localhost:9092/bootstrap: Timed out 1 in-flight, 0 retry-queued, 0 out-queue, 0 partially-sent requests
+%4|1766898977.687|SESSTMOUT|test-consumer-group-consumer#consumer-1| [thrd:main]: Consumer group session timed out (in join-state steady) after 45171 ms without a successful response from the group coordinator (broker 1, last error was Broker: Not coordinator): revoking assignment and rejoining group
+%4|1766899579.597|SESSTMOUT|test-consumer-group-consumer#consumer-1| [thrd:main]: Consumer group session timed out (in join-state steady) after 377517 ms without a successful response from the group coordinator (broker 1, last error was Success): revoking assignment and rejoining group
+%5|1766899579.597|REQTMOUT|test-consumer-group-consumer#consumer-1| [thrd:localhost:9092/1]: localhost:9092/1: Timed out FetchRequest in flight (after 374685ms, timeout #0)
+%4|1766899579.597|REQTMOUT|test-consumer-group-consumer#consumer-1| [thrd:localhost:9092/1]: localhost:9092/1: Timed out 1 in-flight, 0 retry-queued, 0 out-queue, 0 partially-sent requests
+%5|1766899579.716|REQTMOUT|test-consumer-group-consumer#consumer-1| [thrd:GroupCoordinator]: GroupCoordinator/1: Timed out HeartbeatRequest in flight (after 374822ms, timeout #0)
+%4|1766899579.717|REQTMOUT|test-consumer-group-consumer#consumer-1| [thrd:GroupCoordinator]: GroupCoordinator/1: Timed out 1 in-flight, 0 retry-queued, 0 out-queue, 0 partially-sent requests
+%4|1766900007.559|SESSTMOUT|test-consumer-group-consumer#consumer-1| [thrd:main]: Consumer group session timed out (in join-state steady) after 360069 ms without a successful response from the group coordinator (broker 1, last error was Success): revoking assignment and rejoining group
+%5|1766903310.060|REQTMOUT|test-consumer-group-consumer#consumer-1| [thrd:localhost:9092/1]: localhost:9092/1: Timed out FetchRequest in flight (after 2780877ms, timeout #0)
+%4|1766903310.060|REQTMOUT|test-consumer-group-consumer#consumer-1| [thrd:localhost:9092/1]: localhost:9092/1: Timed out 1 in-flight, 0 retry-queued, 0 out-queue, 0 partially-sent requests
+%4|1766903310.150|SESSTMOUT|test-consumer-group-consumer#consumer-1| [thrd:main]: Consumer group session timed out (in join-state steady) after 2783457 ms without a successful response from the group coordinator (broker 1, last error was Success): revoking assignment and rejoining group
+%5|1766908997.563|REQTMOUT|test-consumer-group-consumer#consumer-1| [thrd:GroupCoordinator]: GroupCoordinator/1: Timed out JoinGroupRequest in flight (after 5694656ms, timeout #0)
+%4|1766908997.563|REQTMOUT|test-consumer-group-consumer#consumer-1| [thrd:GroupCoordinator]: GroupCoordinator/1: Timed out 1 in-flight, 0 retry-queued, 0 out-queue, 0 partially-sent requests
+%4|1766912984.709|SESSTMOUT|test-consumer-group-consumer#consumer-1| [thrd:main]: Consumer group session timed out (in join-state steady) after 3669308 ms without a successful response from the group coordinator (broker 1, last error was Success): revoking assignment and rejoining group
+%5|1766912984.709|REQTMOUT|test-consumer-group-consumer#consumer-1| [thrd:localhost:9092/1]: localhost:9092/1: Timed out FetchRequest in flight (after 3668993ms, timeout #0)
+%4|1766912984.709|REQTMOUT|test-consumer-group-consumer#consumer-1| [thrd:localhost:9092/1]: localhost:9092/1: Timed out 1 in-flight, 0 retry-queued, 0 out-queue, 0 partially-sent requests
+%4|1766922827.271|SESSTMOUT|test-consumer-group-consumer#consumer-1| [thrd:main]: Consumer group session timed out (in join-state steady) after 3744990 ms without a successful response from the group coordinator (broker 1, last error was Success): revoking assignment and rejoining group
+%5|1766922827.272|REQTMOUT|test-consumer-group-consumer#consumer-1| [thrd:localhost:9092/1]: localhost:9092/1: Timed out FetchRequest in flight (after 3743226ms, timeout #0)
+%4|1766922827.272|REQTMOUT|test-consumer-group-consumer#consumer-1| [thrd:localhost:9092/1]: localhost:9092/1: Timed out 1 in-flight, 0 retry-queued, 0 out-queue, 0 partially-sent requests
+%4|1766927031.376|SESSTMOUT|test-consumer-group-consumer#consumer-1| [thrd:main]: Consumer group session timed out (in join-state steady) after 406704 ms without a successful response from the group coordinator (broker 1, last error was Success): revoking assignment and rejoining group
+%5|1766927831.449|REQTMOUT|test-consumer-group-consumer#consumer-1| [thrd:GroupCoordinator]: GroupCoordinator/1: Timed out JoinGroupRequest in flight (after 799954ms, timeout #0)
+%4|1766927831.449|REQTMOUT|test-consumer-group-consumer#consumer-1| [thrd:GroupCoordinator]: GroupCoordinator/1: Timed out 1 in-flight, 0 retry-queued, 0 out-queue, 0 partially-sent requests
+%4|1766935151.318|SESSTMOUT|test-consumer-group-consumer#consumer-1| [thrd:main]: Consumer group session timed out (in join-state steady) after 1188005 ms without a successful response from the group coordinator (broker 1, last error was Success): revoking assignment and rejoining group
+%5|1766935151.320|REQTMOUT|test-consumer-group-consumer#consumer-1| [thrd:localhost:9092/1]: localhost:9092/1: Timed out FetchRequest in flight (after 1186117ms, timeout #0)
+%4|1766935151.321|REQTMOUT|test-consumer-group-consumer#consumer-1| [thrd:localhost:9092/1]: localhost:9092/1: Timed out 1 in-flight, 0 retry-queued, 0 out-queue, 0 partially-sent requests
+%5|1766940970.500|REQTMOUT|test-consumer-group-consumer#consumer-1| [thrd:GroupCoordinator]: GroupCoordinator/1: Timed out JoinGroupRequest in flight (after 5817889ms, timeout #0)
+%4|1766940970.500|REQTMOUT|test-consumer-group-consumer#consumer-1| [thrd:GroupCoordinator]: GroupCoordinator/1: Timed out 1 in-flight, 0 retry-queued, 0 out-queue, 0 partially-sent requests
+%4|1766947700.395|SESSTMOUT|test-consumer-group-consumer#consumer-1| [thrd:main]: Consumer group session timed out (in join-state steady) after 5274347 ms without a successful response from the group coordinator (broker 1, last error was Success): revoking assignment and rejoining group
+%5|1766947700.396|REQTMOUT|test-consumer-group-consumer#consumer-1| [thrd:localhost:9092/1]: localhost:9092/1: Timed out FetchRequest in flight (after 5272959ms, timeout #0)
+%4|1766947700.396|REQTMOUT|test-consumer-group-consumer#consumer-1| [thrd:localhost:9092/1]: localhost:9092/1: Timed out 1 in-flight, 0 retry-queued, 0 out-queue, 0 partially-sent requests
+%5|1766971450.595|REQTMOUT|test-consumer-group-consumer#consumer-1| [thrd:GroupCoordinator]: GroupCoordinator/1: Timed out JoinGroupRequest in flight (after 23749529ms, timeout #0)
+%4|1766971450.595|REQTMOUT|test-consumer-group-consumer#consumer-1| [thrd:GroupCoordinator]: GroupCoordinator/1: Timed out 1 in-flight, 0 retry-queued, 0 out-queue, 0 partially-sent requests
+%5|1766982800.531|REQTMOUT|test-consumer-group-consumer#consumer-1| [thrd:GroupCoordinator]: GroupCoordinator/1: Timed out JoinGroupRequest in flight (after 11359730ms, timeout #0)
+%4|1766982800.531|REQTMOUT|test-consumer-group-consumer#consumer-1| [thrd:GroupCoordinator]: GroupCoordinator/1: Timed out 1 in-flight, 0 retry-queued, 0 out-queue, 0 partially-sent requests
+%4|1766990342.729|SESSTMOUT|test-consumer-group-consumer#consumer-1| [thrd:main]: Consumer group session timed out (in join-state steady) after 2652955 ms without a successful response from the group coordinator (broker 1, last error was Success): revoking assignment and rejoining group
+%5|1766990342.772|REQTMOUT|test-consumer-group-consumer#consumer-1| [thrd:localhost:9092/1]: localhost:9092/1: Timed out FetchRequest in flight (after 2651424ms, timeout #0)
+%4|1766990342.772|REQTMOUT|test-consumer-group-consumer#consumer-1| [thrd:localhost:9092/1]: localhost:9092/1: Timed out 1 in-flight, 0 retry-queued, 0 out-queue, 0 partially-sent requests
+%4|1766991837.380|SESSTMOUT|test-consumer-group-consumer#consumer-1| [thrd:main]: Consumer group session timed out (in join-state steady) after 905020 ms without a successful response from the group coordinator (broker 1, last error was Success): revoking assignment and rejoining group
+%5|1766991837.380|REQTMOUT|test-consumer-group-consumer#consumer-1| [thrd:localhost:9092/1]: localhost:9092/1: Timed out FetchRequest in flight (after 902582ms, timeout #0)
+%4|1766991837.382|REQTMOUT|test-consumer-group-consumer#consumer-1| [thrd:localhost:9092/1]: localhost:9092/1: Timed out 1 in-flight, 0 retry-queued, 0 out-queue, 0 partially-sent requests
+%5|1766992875.928|REQTMOUT|test-consumer-group-consumer#consumer-1| [thrd:GroupCoordinator]: GroupCoordinator/1: Timed out JoinGroupRequest in flight (after 1050736ms, timeout #0)
+%4|1766992875.939|REQTMOUT|test-consumer-group-consumer#consumer-1| [thrd:GroupCoordinator]: GroupCoordinator/1: Timed out 1 in-flight, 0 retry-queued, 0 out-queue, 0 partially-sent requests
+%4|1766998073.346|SESSTMOUT|test-consumer-group-consumer#consumer-1| [thrd:main]: Consumer group session timed out (in join-state steady) after 3504661 ms without a successful response from the group coordinator (broker 1, last error was Success): revoking assignment and rejoining group
+%4|1767000870.663|SESSTMOUT|test-consumer-group-consumer#consumer-1| [thrd:main]: Consumer group session timed out (in join-state steady) after 1216450 ms without a successful response from the group coordinator (broker 1, last error was Success): revoking assignment and rejoining group
+%4|1767014141.110|SESSTMOUT|test-consumer-group-consumer#consumer-1| [thrd:main]: Consumer group session timed out (in join-state steady) after 1345399 ms without a successful response from the group coordinator (broker 1, last error was Success): revoking assignment and rejoining group
+%4|1767019430.464|SESSTMOUT|test-consumer-group-consumer#consumer-1| [thrd:main]: Consumer group session timed out (in join-state steady) after 138105 ms without a successful response from the group coordinator (broker 1, last error was Success): revoking assignment and rejoining group
+%5|1767020197.254|REQTMOUT|test-consumer-group-consumer#consumer-1| [thrd:GroupCoordinator]: GroupCoordinator/1: Timed out JoinGroupRequest in flight (after 766764ms, timeout #0)
+%4|1767020197.255|REQTMOUT|test-consumer-group-consumer#consumer-1| [thrd:GroupCoordinator]: GroupCoordinator/1: Timed out 1 in-flight, 0 retry-queued, 0 out-queue, 0 partially-sent requests
+%5|1767043938.700|REQTMOUT|test-consumer-group-consumer#consumer-1| [thrd:GroupCoordinator]: GroupCoordinator/1: Timed out JoinGroupRequest in flight (after 23740450ms, timeout #0)
+%4|1767043938.700|REQTMOUT|test-consumer-group-consumer#consumer-1| [thrd:GroupCoordinator]: GroupCoordinator/1: Timed out 1 in-flight, 0 retry-queued, 0 out-queue, 0 partially-sent requests
+%5|1767069188.241|REQTMOUT|test-consumer-group-consumer#consumer-1| [thrd:GroupCoordinator]: GroupCoordinator/1: Timed out JoinGroupRequest in flight (after 25257685ms, timeout #0)
+%4|1767069188.288|REQTMOUT|test-consumer-group-consumer#consumer-1| [thrd:GroupCoordinator]: GroupCoordinator/1: Timed out 1 in-flight, 0 retry-queued, 0 out-queue, 0 partially-sent requests
+%4|1767070813.887|SESSTMOUT|test-consumer-group-consumer#consumer-1| [thrd:main]: Consumer group session timed out (in join-state steady) after 116450 ms without a successful response from the group coordinator (broker 1, last error was Success): revoking assignment and rejoining group
+%5|1767071882.931|REQTMOUT|test-consumer-group-consumer#consumer-1| [thrd:GroupCoordinator]: GroupCoordinator/1: Timed out JoinGroupRequest in flight (after 1068555ms, timeout #0)
+%4|1767071882.966|REQTMOUT|test-consumer-group-consumer#consumer-1| [thrd:GroupCoordinator]: GroupCoordinator/1: Timed out 1 in-flight, 0 retry-queued, 0 out-queue, 0 partially-sent requests
+%5|1767078269.875|REQTMOUT|test-consumer-group-consumer#consumer-1| [thrd:GroupCoordinator]: GroupCoordinator/1: Timed out JoinGroupRequest in flight (after 6386746ms, timeout #0)
+%4|1767078269.875|REQTMOUT|test-consumer-group-consumer#consumer-1| [thrd:GroupCoordinator]: GroupCoordinator/1: Timed out 1 in-flight, 0 retry-queued, 0 out-queue, 0 partially-sent requests
+%4|1767079707.442|SESSTMOUT|test-consumer-group-consumer#consumer-1| [thrd:main]: Consumer group session timed out (in join-state steady) after 651669 ms without a successful response from the group coordinator (broker 1, last error was Success): revoking assignment and rejoining group
+%5|1767079707.443|REQTMOUT|test-consumer-group-consumer#consumer-1| [thrd:localhost:9092/1]: localhost:9092/1: Timed out FetchRequest in flight (after 650705ms, timeout #0)
+%4|1767079707.443|REQTMOUT|test-consumer-group-consumer#consumer-1| [thrd:localhost:9092/1]: localhost:9092/1: Timed out 1 in-flight, 0 retry-queued, 0 out-queue, 0 partially-sent requests
+MESSAGE #165 RECEIVED
+   Action ID: 4984cdd4-25a3-4a33-973b-74a48bd2baac
+   Action Type: DELINQUENT_NOTICE
+   Target System: lob
+   Partition: 1
+   Offset: 42
+   Idempotency Key: a54b3c6f8ab4fb47...
+   Action Data:
+       • loan_id: 500
+       • email: user0@gmail.com
+
+{"action_id": "4984cdd4-25a3-4a33-973b-74a48bd2baac", "action_type": "DELINQUENT_NOTICE", "partition": 1, "offset": 42, "event": "message_consumed", "timestamp": "2025-12-30T10:10:02.590540Z", "level": "info"}
+MESSAGE #166 RECEIVED
+   Action ID: 7f685393-6bcd-4ff0-adf5-7cfd381e038b
+   Action Type: DELINQUENT_NOTICE
+   Target System: lob
+   Partition: 1
+   Offset: 43
+   Idempotency Key: a54b3c6f8ab4fb47...
+   Action Data:
+       • loan_id: 500
+       • email: user0@gmail.com
+
+{"action_id": "7f685393-6bcd-4ff0-adf5-7cfd381e038b", "action_type": "DELINQUENT_NOTICE", "partition": 1, "offset": 43, "event": "message_consumed", "timestamp": "2025-12-30T10:10:41.040659Z", "level": "info"}
+MESSAGE #167 RECEIVED
+   Action ID: b0447250-e686-4b1f-8fd2-09b41d0cddb9
+   Action Type: DELINQUENT_NOTICE
+   Target System: lob
+   Partition: 2
+   Offset: 33
+   Idempotency Key: a1dd99c056dd7a54...
+   Action Data:
+       • loan_id: 501
+       • email: user1@gmail.com
+
+{"action_id": "b0447250-e686-4b1f-8fd2-09b41d0cddb9", "action_type": "DELINQUENT_NOTICE", "partition": 2, "offset": 33, "event": "message_consumed", "timestamp": "2025-12-30T10:10:41.046479Z", "level": "info"}
+MESSAGE #168 RECEIVED
+   Action ID: b8292bd2-fbfa-461d-9788-704d7e2ea0f0
+   Action Type: DELINQUENT_NOTICE
+   Target System: lob
+   Partition: 2
+   Offset: 34
+   Idempotency Key: c477c9c34fedcb68...
+   Action Data:
+       • loan_id: 502
+       • email: user2@gmail.com
+
+{"action_id": "b8292bd2-fbfa-461d-9788-704d7e2ea0f0", "action_type": "DELINQUENT_NOTICE", "partition": 2, "offset": 34, "event": "message_consumed", "timestamp": "2025-12-30T10:10:41.057184Z", "level": "info"}
+MESSAGE #169 RECEIVED
+   Action ID: 4705e398-b73c-4073-a9d7-ffc9e0ef35f3
+   Action Type: DELINQUENT_NOTICE
+   Target System: lob
+   Partition: 0
+   Offset: 89
+   Idempotency Key: 9563e2d0a6c75f5e...
+   Action Data:
+       • loan_id: 503
+       • email: user3@gmail.com
+
+{"action_id": "4705e398-b73c-4073-a9d7-ffc9e0ef35f3", "action_type": "DELINQUENT_NOTICE", "partition": 0, "offset": 89, "event": "message_consumed", "timestamp": "2025-12-30T10:10:41.063818Z", "level": "info"}
+MESSAGE #170 RECEIVED
+   Action ID: 8c1db33b-5ab7-4ab3-81c3-b169b1a01261
+   Action Type: DELINQUENT_NOTICE
+   Target System: lob
+   Partition: 0
+   Offset: 90
+   Idempotency Key: 901c89b35cb58821...
+   Action Data:
+       • loan_id: 504
+       • email: user4@gmail.com
+
+{"action_id": "8c1db33b-5ab7-4ab3-81c3-b169b1a01261", "action_type": "DELINQUENT_NOTICE", "partition": 0, "offset": 90, "event": "message_consumed", "timestamp": "2025-12-30T10:10:41.074591Z", "level": "info"}
+MESSAGE #171 RECEIVED
+   Action ID: 38e11770-f42a-456e-b588-0c524bc157f5
+   Action Type: DELINQUENT_NOTICE
+   Target System: lob
+   Partition: 1
+   Offset: 44
+   Idempotency Key: 30e16ec9e1d767b6...
+   Action Data:
+       • loan_id: 505
+       • email: user5@gmail.com
+
+{"action_id": "38e11770-f42a-456e-b588-0c524bc157f5", "action_type": "DELINQUENT_NOTICE", "partition": 1, "offset": 44, "event": "message_consumed", "timestamp": "2025-12-30T10:10:41.079980Z", "level": "info"}
+MESSAGE #172 RECEIVED
+   Action ID: 97e6e4de-dba7-435d-8998-166383432a1e
+   Action Type: DELINQUENT_NOTICE
+   Target System: lob
+   Partition: 1
+   Offset: 45
+   Idempotency Key: 7c1ebff6565b10ae...
+   Action Data:
+       • loan_id: 506
+       • email: user6@gmail.com
+
+{"action_id": "97e6e4de-dba7-435d-8998-166383432a1e", "action_type": "DELINQUENT_NOTICE", "partition": 1, "offset": 45, "event": "message_consumed", "timestamp": "2025-12-30T10:10:41.110283Z", "level": "info"}
+MESSAGE #173 RECEIVED
+   Action ID: 306eae14-1614-49d2-a80e-96c7431b79ce
+   Action Type: DELINQUENT_NOTICE
+   Target System: lob
+   Partition: 1
+   Offset: 46
+   Idempotency Key: 701f961214930bf6...
+   Action Data:
+       • loan_id: 507
+       • email: user7@gmail.com
+
+{"action_id": "306eae14-1614-49d2-a80e-96c7431b79ce", "action_type": "DELINQUENT_NOTICE", "partition": 1, "offset": 46, "event": "message_consumed", "timestamp": "2025-12-30T10:10:41.113790Z", "level": "info"}
+MESSAGE #174 RECEIVED
+   Action ID: f048334a-d10a-4862-b16b-ad2951cc9979
+   Action Type: DELINQUENT_NOTICE
+   Target System: lob
+   Partition: 1
+   Offset: 47
+   Idempotency Key: ee374ff7b15555f6...
+   Action Data:
+       • loan_id: 508
+       • email: user8@gmail.com
+
+{"action_id": "f048334a-d10a-4862-b16b-ad2951cc9979", "action_type": "DELINQUENT_NOTICE", "partition": 1, "offset": 47, "event": "message_consumed", "timestamp": "2025-12-30T10:10:41.117970Z", "level": "info"}
+MESSAGE #175 RECEIVED
+   Action ID: 7d41e654-5c5b-4d27-8cc7-e345160230ab
+   Action Type: DELINQUENT_NOTICE
+   Target System: lob
+   Partition: 1
+   Offset: 48
+   Idempotency Key: 056c0cf301530d29...
+   Action Data:
+       • loan_id: 509
+       • email: user9@gmail.com
+
+{"action_id": "7d41e654-5c5b-4d27-8cc7-e345160230ab", "action_type": "DELINQUENT_NOTICE", "partition": 1, "offset": 48, "event": "message_consumed", "timestamp": "2025-12-30T10:10:41.128001Z", "level": "info"}
+MESSAGE #176 RECEIVED
+   Action ID: 2d8475b6-72d4-4c7a-9f66-3b81f42598c3
+   Action Type: DELINQUENT_NOTICE
+   Target System: lob
+   Partition: 1
+   Offset: 49
+   Idempotency Key: 200b10c43975d166...
+   Action Data:
+       • loan_id: 600
+       • email: user0@gmail.com
+
+{"action_id": "2d8475b6-72d4-4c7a-9f66-3b81f42598c3", "action_type": "DELINQUENT_NOTICE", "partition": 1, "offset": 49, "event": "message_consumed", "timestamp": "2025-12-30T10:24:57.007186Z", "level": "info"}
+MESSAGE #177 RECEIVED
+   Action ID: 7f7e1b54-c08e-4483-ad48-09a1628217c0
+   Action Type: DELINQUENT_NOTICE
+   Target System: lob
+   Partition: 2
+   Offset: 35
+   Idempotency Key: 0eb5e11a9018f1b3...
+   Action Data:
+       • loan_id: 601
+       • email: user1@gmail.com
+
+{"action_id": "7f7e1b54-c08e-4483-ad48-09a1628217c0", "action_type": "DELINQUENT_NOTICE", "partition": 2, "offset": 35, "event": "message_consumed", "timestamp": "2025-12-30T10:24:57.009052Z", "level": "info"}
+MESSAGE #178 RECEIVED
+   Action ID: d12e120e-b9e8-45f0-ad5b-d3367f6b1e89
+   Action Type: DELINQUENT_NOTICE
+   Target System: lob
+   Partition: 2
+   Offset: 36
+   Idempotency Key: bfc81a57ff90f152...
+   Action Data:
+       • loan_id: 602
+       • email: user2@gmail.com
+
+{"action_id": "d12e120e-b9e8-45f0-ad5b-d3367f6b1e89", "action_type": "DELINQUENT_NOTICE", "partition": 2, "offset": 36, "event": "message_consumed", "timestamp": "2025-12-30T10:24:57.012441Z", "level": "info"}
+MESSAGE #179 RECEIVED
+   Action ID: 9796731b-2f89-4274-9e0b-ae904a3b135e
+   Action Type: DELINQUENT_NOTICE
+   Target System: lob
+   Partition: 0
+   Offset: 91
+   Idempotency Key: 07a0442df59665e1...
+   Action Data:
+       • loan_id: 603
+       • email: user3@gmail.com
+
+{"action_id": "9796731b-2f89-4274-9e0b-ae904a3b135e", "action_type": "DELINQUENT_NOTICE", "partition": 0, "offset": 91, "event": "message_consumed", "timestamp": "2025-12-30T10:24:57.027209Z", "level": "info"}
+MESSAGE #180 RECEIVED
+   Action ID: ffc6af17-816d-4148-b7f5-f7fd10a4cb74
+   Action Type: DELINQUENT_NOTICE
+   Target System: lob
+   Partition: 0
+   Offset: 92
+   Idempotency Key: 5e68c8ab66ed5d0c...
+   Action Data:
+       • loan_id: 604
+       • email: user4@gmail.com
+
+{"action_id": "ffc6af17-816d-4148-b7f5-f7fd10a4cb74", "action_type": "DELINQUENT_NOTICE", "partition": 0, "offset": 92, "event": "message_consumed", "timestamp": "2025-12-30T10:24:57.033553Z", "level": "info"}
+MESSAGE #181 RECEIVED
+   Action ID: 8a119c36-6848-44e3-8dc0-5374d82f566a
+   Action Type: DELINQUENT_NOTICE
+   Target System: lob
+   Partition: 2
+   Offset: 37
+   Idempotency Key: 244a8edf1b1ffc71...
+   Action Data:
+       • loan_id: 605
+       • email: user5@gmail.com
+
+{"action_id": "8a119c36-6848-44e3-8dc0-5374d82f566a", "action_type": "DELINQUENT_NOTICE", "partition": 2, "offset": 37, "event": "message_consumed", "timestamp": "2025-12-30T10:24:57.037269Z", "level": "info"}
+MESSAGE #182 RECEIVED
+   Action ID: 95033149-5895-4424-8fe9-19644e529a6e
+   Action Type: DELINQUENT_NOTICE
+   Target System: lob
+   Partition: 2
+   Offset: 38
+   Idempotency Key: 52cf4aeb03591ea0...
+   Action Data:
+       • loan_id: 606
+       • email: user6@gmail.com
+
+{"action_id": "95033149-5895-4424-8fe9-19644e529a6e", "action_type": "DELINQUENT_NOTICE", "partition": 2, "offset": 38, "event": "message_consumed", "timestamp": "2025-12-30T10:24:57.040907Z", "level": "info"}
+MESSAGE #183 RECEIVED
+   Action ID: 6c0a9fbd-b731-4d89-a81f-ad403c506a84
+   Action Type: DELINQUENT_NOTICE
+   Target System: lob
+   Partition: 2
+   Offset: 39
+   Idempotency Key: 21ea7bd53f18fd7d...
+   Action Data:
+       • loan_id: 607
+       • email: user7@gmail.com
+
+{"action_id": "6c0a9fbd-b731-4d89-a81f-ad403c506a84", "action_type": "DELINQUENT_NOTICE", "partition": 2, "offset": 39, "event": "message_consumed", "timestamp": "2025-12-30T10:24:57.044187Z", "level": "info"}
+MESSAGE #184 RECEIVED
+   Action ID: 6d75148e-e794-4e23-bb2c-eb659a940066
+   Action Type: DELINQUENT_NOTICE
+   Target System: lob
+   Partition: 0
+   Offset: 93
+   Idempotency Key: 757b0735a55afe63...
+   Action Data:
+       • loan_id: 608
+       • email: user8@gmail.com
+
+{"action_id": "6d75148e-e794-4e23-bb2c-eb659a940066", "action_type": "DELINQUENT_NOTICE", "partition": 0, "offset": 93, "event": "message_consumed", "timestamp": "2025-12-30T10:24:57.050380Z", "level": "info"}
+MESSAGE #185 RECEIVED
+   Action ID: a29443d4-65ef-4d9d-81a1-244eb14254b4
+   Action Type: DELINQUENT_NOTICE
+   Target System: lob
+   Partition: 0
+   Offset: 94
+   Idempotency Key: b1f421ebc9fe681c...
+   Action Data:
+       • loan_id: 609
+       • email: user9@gmail.com
+
+{"action_id": "a29443d4-65ef-4d9d-81a1-244eb14254b4", "action_type": "DELINQUENT_NOTICE", "partition": 0, "offset": 94, "event": "message_consumed", "timestamp": "2025-12-30T10:24:57.052413Z", "level": "info"}

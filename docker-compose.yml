@@ -1,0 +1,400 @@
+version: '3.8'
+
+services:
+  # ============================================================================
+  # INFRASTRUCTURE SERVICES
+  # ============================================================================
+
+  # Kafka Infrastructure (KRaft Mode - No Zookeeper)
+  kafka:
+    image: confluentinc/cp-kafka:7.8.3
+    hostname: kafka
+    container_name: kafka
+    ports:
+      - "9092:9092"
+      - "9093:9093"
+    environment:
+      # KRaft Mode Configuration (Zookeeper removed in Kafka 4.0)
+      KAFKA_NODE_ID: 1
+      KAFKA_LISTENER_SECURITY_PROTOCOL_MAP: CONTROLLER:PLAINTEXT,PLAINTEXT:PLAINTEXT,PLAINTEXT_HOST:PLAINTEXT
+      KAFKA_ADVERTISED_LISTENERS: PLAINTEXT://kafka:29092,PLAINTEXT_HOST://localhost:9092
+      KAFKA_LISTENERS: PLAINTEXT://0.0.0.0:29092,CONTROLLER://0.0.0.0:9093,PLAINTEXT_HOST://0.0.0.0:9092
+      KAFKA_CONTROLLER_LISTENER_NAMES: CONTROLLER
+      KAFKA_CONTROLLER_QUORUM_VOTERS: 1@kafka:9093
+      KAFKA_PROCESS_ROLES: broker,controller
+      KAFKA_OFFSETS_TOPIC_REPLICATION_FACTOR: 1
+      KAFKA_TRANSACTION_STATE_LOG_REPLICATION_FACTOR: 1
+      KAFKA_TRANSACTION_STATE_LOG_MIN_ISR: 1
+      KAFKA_GROUP_INITIAL_REBALANCE_DELAY_MS: 0
+      KAFKA_LOG_DIRS: /var/lib/kafka/data
+      KAFKA_AUTO_CREATE_TOPICS_ENABLE: 'true'
+      # KRaft Cluster ID (required for KRaft mode)
+      CLUSTER_ID: MkU3OEVBNTcwNTJENDM2Qk
+    volumes:
+      - kafka_data:/var/lib/kafka/data
+    networks:
+      - liveggage-network
+    healthcheck:
+      test: ["CMD-SHELL", "kafka-broker-api-versions --bootstrap-server localhost:9092"]
+      interval: 10s
+      timeout: 10s
+      retries: 5
+      start_period: 30s
+
+  schema-registry:
+    image: confluentinc/cp-schema-registry:7.8.3
+    hostname: schema-registry
+    container_name: schema-registry
+    depends_on:
+      kafka:
+        condition: service_healthy
+    ports:
+      - "8081:8081"
+    environment:
+      SCHEMA_REGISTRY_HOST_NAME: schema-registry
+      SCHEMA_REGISTRY_KAFKASTORE_BOOTSTRAP_SERVERS: kafka:9092
+      SCHEMA_REGISTRY_LISTENERS: http://0.0.0.0:8081
+    networks:
+      - liveggage-network
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8081/"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  # PostgreSQL Database (Application)
+  postgres:
+    image: postgres:17.7-alpine
+    hostname: postgres
+    container_name: postgres
+    environment:
+      POSTGRES_DB: liveggage
+      POSTGRES_USER: admin
+      POSTGRES_PASSWORD: admin123
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+      - ./infrastructure/sql/init.sql:/docker-entrypoint-initdb.d/init.sql
+    networks:
+      - liveggage-network
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U admin -d liveggage"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 10s
+
+  # Temporal Server Infrastructure
+  temporal-postgres:
+    image: postgres:17.7-alpine
+    hostname: temporal-postgres
+    container_name: temporal-postgres
+    environment:
+      POSTGRES_DB: temporal
+      POSTGRES_USER: temporal
+      POSTGRES_PASSWORD: temporal
+    volumes:
+      - temporal_postgres_data:/var/lib/postgresql/data
+    networks:
+      - liveggage-network
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U temporal -d temporal"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 10s
+
+  temporal:
+    image: temporalio/auto-setup:1.26.2
+    hostname: temporal
+    container_name: temporal
+    depends_on:
+      temporal-postgres:
+        condition: service_healthy
+    ports:
+      - "7233:7233"  # gRPC
+      - "8088:8088"  # HTTP (Frontend)
+    environment:
+      - DB=postgres12
+      - DB_PORT=5432
+      - POSTGRES_USER=temporal
+      - POSTGRES_PWD=temporal
+      - POSTGRES_SEEDS=temporal-postgres
+    networks:
+      - liveggage-network
+    healthcheck:
+      test: ["CMD", "tctl", "cluster", "health"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 30s
+
+  temporal-ui:
+    image: temporalio/ui:latest
+    hostname: temporal-ui
+    container_name: temporal-ui
+    depends_on:
+      temporal:
+        condition: service_healthy
+    ports:
+      - "8080:8080"
+    environment:
+      - TEMPORAL_ADDRESS=temporal:7233
+      - TEMPORAL_CORS_ORIGINS=http://localhost:3000
+    networks:
+      - liveggage-network
+
+  # ============================================================================
+  # BACKEND SERVICES
+  # ============================================================================
+
+  # Publisher Service (Kafka Producer)
+  publisher:
+    build:
+      context: ./backend/services/publisher
+      dockerfile: Dockerfile
+    container_name: publisher
+    depends_on:
+      kafka:
+        condition: service_healthy
+      schema-registry:
+        condition: service_healthy
+    ports:
+      - "8100:8000"
+    environment:
+      - KAFKA_BOOTSTRAP_SERVERS=kafka:29092
+      - SCHEMA_REGISTRY_URL=http://schema-registry:8081
+      - KAFKA_TOPIC=actions.pending
+      - LOG_LEVEL=INFO
+    networks:
+      - liveggage-network
+    restart: unless-stopped
+
+  # Consumer Service (Kafka Consumer)
+  consumer:
+    build:
+      context: ./backend/services/consumer
+      dockerfile: Dockerfile
+    container_name: consumer
+    depends_on:
+      kafka:
+        condition: service_healthy
+      postgres:
+        condition: service_healthy
+      temporal:
+        condition: service_healthy
+    environment:
+      - KAFKA_BOOTSTRAP_SERVERS=kafka:29092
+      - KAFKA_GROUP_ID=action-consumer-group
+      - KAFKA_TOPICS=actions.pending
+      - SCHEMA_REGISTRY_URL=http://schema-registry:8081
+      - DATABASE_URL=postgresql+asyncpg://admin:admin123@postgres:5432/liveggage
+      - TEMPORAL_ADDRESS=temporal:7233
+      - LOG_LEVEL=INFO
+    networks:
+      - liveggage-network
+    restart: unless-stopped
+
+  # Temporal Workers (Workflow Execution)
+  temporal-workers:
+    build:
+      context: ./backend/services/temporal_workers
+      dockerfile: Dockerfile
+    depends_on:
+      temporal:
+        condition: service_healthy
+      postgres:
+        condition: service_healthy
+      supervisor-agent:
+        condition: service_started
+    environment:
+      - TEMPORAL_ADDRESS=temporal:7233
+      - TASK_QUEUE=action-processing
+      - DATABASE_URL=postgresql+asyncpg://admin:admin123@postgres:5432/liveggage
+      - SUPERVISOR_URL=http://supervisor-agent:8000
+      - MAX_CONCURRENT_WORKFLOWS=100
+      - MAX_CONCURRENT_ACTIVITIES=50
+      - LOG_LEVEL=INFO
+    networks:
+      - liveggage-network
+    deploy:
+      replicas: 3
+    restart: unless-stopped
+
+  # ============================================================================
+  # AI AGENTS (LangChain 1.2.0 + LangGraph 1.0.5)
+  # ============================================================================
+
+  # Supervisor Agent (Hybrid Routing)
+  supervisor-agent:
+    build:
+      context: ./backend/agents/supervisor_agent
+      dockerfile: Dockerfile
+    container_name: supervisor-agent
+    ports:
+      - "8001:8000"
+    environment:
+      - OPENAI_API_KEY=${OPENAI_API_KEY}
+      - ROUTING_RULES_FILE=/app/routing_rules.yaml
+      - LOG_LEVEL=INFO
+    networks:
+      - liveggage-network
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8000/health"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    restart: unless-stopped
+
+  # Letter Agent (Lob API)
+  letter-agent:
+    build:
+      context: ./backend/agents/letter_agent
+      dockerfile: Dockerfile
+    container_name: letter-agent
+    ports:
+      - "8002:8000"
+    environment:
+      - OPENAI_API_KEY=${OPENAI_API_KEY}
+      - LOB_API_KEY=${LOB_API_KEY}
+      - LOG_LEVEL=INFO
+    networks:
+      - liveggage-network
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8000/health"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    restart: unless-stopped
+
+  # Email Agent (SendGrid API) - TO BE IMPLEMENTED
+  email-agent:
+    build:
+      context: ./backend/agents/email_agent
+      dockerfile: Dockerfile
+    container_name: email-agent
+    ports:
+      - "8003:8000"
+    environment:
+      - OPENAI_API_KEY=${OPENAI_API_KEY}
+      - SENDGRID_API_KEY=${SENDGRID_API_KEY}
+      - LOG_LEVEL=INFO
+    networks:
+      - liveggage-network
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8000/health"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    restart: unless-stopped
+    profiles:
+      - full  # Only start with --profile full
+
+  # SMS Agent (Twilio API) - TO BE IMPLEMENTED
+  sms-agent:
+    build:
+      context: ./backend/agents/sms_agent
+      dockerfile: Dockerfile
+    container_name: sms-agent
+    ports:
+      - "8004:8000"
+    environment:
+      - OPENAI_API_KEY=${OPENAI_API_KEY}
+      - TWILIO_ACCOUNT_SID=${TWILIO_ACCOUNT_SID}
+      - TWILIO_AUTH_TOKEN=${TWILIO_AUTH_TOKEN}
+      - TWILIO_PHONE_NUMBER=${TWILIO_PHONE_NUMBER}
+      - LOG_LEVEL=INFO
+    networks:
+      - liveggage-network
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8000/health"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    restart: unless-stopped
+    profiles:
+      - full  # Only start with --profile full
+
+  # Notification Agent (FCM) - TO BE IMPLEMENTED
+  notification-agent:
+    build:
+      context: ./backend/agents/notification_agent
+      dockerfile: Dockerfile
+    container_name: notification-agent
+    ports:
+      - "8005:8000"
+    environment:
+      - OPENAI_API_KEY=${OPENAI_API_KEY}
+      - FCM_CREDENTIALS_JSON=${FCM_CREDENTIALS_JSON}
+      - LOG_LEVEL=INFO
+    networks:
+      - liveggage-network
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8000/health"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    restart: unless-stopped
+    profiles:
+      - full  # Only start with --profile full
+
+  # ============================================================================
+  # OBSERVABILITY & MONITORING
+  # ============================================================================
+
+  prometheus:
+    image: prom/prometheus:latest
+    container_name: prometheus
+    ports:
+      - "9090:9090"
+    volumes:
+      - ./infrastructure/prometheus.yml:/etc/prometheus/prometheus.yml
+      - prometheus_data:/prometheus
+    command:
+      - '--config.file=/etc/prometheus/prometheus.yml'
+      - '--storage.tsdb.path=/prometheus'
+    networks:
+      - liveggage-network
+    restart: unless-stopped
+
+  grafana:
+    image: grafana/grafana:latest
+    container_name: grafana
+    ports:
+      - "3000:3000"
+    environment:
+      - GF_SECURITY_ADMIN_PASSWORD=admin
+      - GF_USERS_ALLOW_SIGN_UP=false
+    volumes:
+      - grafana_data:/var/lib/grafana
+      - ./infrastructure/grafana/dashboards:/etc/grafana/provisioning/dashboards
+      - ./infrastructure/grafana/datasources:/etc/grafana/provisioning/datasources
+    networks:
+      - liveggage-network
+    restart: unless-stopped
+
+# ============================================================================
+# NETWORKS
+# ============================================================================
+
+networks:
+  liveggage-network:
+    driver: bridge
+    name: liveggage-network
+
+# ============================================================================
+# VOLUMES
+# ============================================================================
+
+volumes:
+  kafka_data:
+    name: liveggage_kafka_data
+  postgres_data:
+    name: liveggage_postgres_data
+  temporal_postgres_data:
+    name: liveggage_temporal_postgres_data
+  prometheus_data:
+    name: liveggage_prometheus_data
+  grafana_data:
+    name: liveggage_grafana_data

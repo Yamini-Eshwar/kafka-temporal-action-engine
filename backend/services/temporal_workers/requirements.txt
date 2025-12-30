@@ -1,0 +1,11 @@
+# Temporal Workers Service Requirements
+# Python 3.12+ compatible (December 2025)
+
+# Temporal SDK
+temporalio==1.8.0
+
+# Shared dependencies
+-r ../shared/requirements.txt
+
+# Additional worker-specific
+tenacity==9.0.0

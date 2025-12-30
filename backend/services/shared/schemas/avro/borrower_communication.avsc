@@ -1,0 +1,312 @@
+{
+  "type": "record",
+  "name": "BorrowerCommunicationRequested",
+  "namespace": "com.aigentics.events",
+  "doc": "Event for borrower communication requests",
+  "fields": [
+    {
+      "name": "messageId",
+      "type": "string",
+      "doc": "Unique message identifier (UUID)"
+    },
+    {
+      "name": "correlationId",
+      "type": "string",
+      "doc": "Correlation identifier for tracking (UUID)"
+    },
+    {
+      "name": "timestamp",
+      "type": "string",
+      "doc": "ISO 8601 timestamp"
+    },
+    {
+      "name": "version",
+      "type": "string",
+      "doc": "Schema version (e.g., 1.1)"
+    },
+    {
+      "name": "priority",
+      "type": {
+        "type": "enum",
+        "name": "Priority",
+        "symbols": ["HIGH", "NORMAL", "LOW"]
+      },
+      "doc": "Message priority level"
+    },
+    {
+      "name": "retryCount",
+      "type": "int",
+      "default": 0,
+      "doc": "Current retry attempt"
+    },
+    {
+      "name": "maxRetries",
+      "type": "int",
+      "default": 3,
+      "doc": "Maximum retry attempts"
+    },
+    {
+      "name": "metadata",
+      "type": {
+        "type": "record",
+        "name": "Metadata",
+        "fields": [
+          {
+            "name": "source",
+            "type": "string",
+            "doc": "Source system (e.g., VAIDA)"
+          },
+          {
+            "name": "userId",
+            "type": ["null", "string"],
+            "default": null
+          },
+          {
+            "name": "tenantId",
+            "type": "string"
+          },
+          {
+            "name": "classification",
+            "type": {
+              "type": "enum",
+              "name": "Classification",
+              "symbols": ["PII", "PHI", "PUBLIC"]
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "payload",
+      "type": {
+        "type": "record",
+        "name": "Payload",
+        "fields": [
+          {
+            "name": "task",
+            "type": {
+              "type": "record",
+              "name": "Task",
+              "fields": [
+                {
+                  "name": "taskType",
+                  "type": {
+                    "type": "enum",
+                    "name": "TaskType",
+                    "symbols": [
+                      "WELCOME_LETTER",
+                      "GOODBYE_LETTER",
+                      "DELINQUENCY_NOTICE",
+                      "LATE_CHARGE_NOTICE",
+                      "ARM_RATE_RESET_NOTICE",
+                      "IRS_1098_STATEMENT",
+                      "BREACH_LETTER"
+                    ]
+                  }
+                },
+                {
+                  "name": "department",
+                  "type": {
+                    "type": "enum",
+                    "name": "Department",
+                    "symbols": [
+                      "loan_boarding",
+                      "loan_admin",
+                      "escrow",
+                      "loss_mitigation",
+                      "bankruptcy"
+                    ]
+                  }
+                },
+                {
+                  "name": "loanId",
+                  "type": "string"
+                },
+                {
+                  "name": "batchId",
+                  "type": ["null", "string"],
+                  "default": null
+                },
+                {
+                  "name": "requestedExecutionDate",
+                  "type": ["null", "string"],
+                  "default": null
+                }
+              ]
+            }
+          },
+          {
+            "name": "loan",
+            "type": {
+              "type": "record",
+              "name": "Loan",
+              "fields": [
+                {
+                  "name": "boardingDate",
+                  "type": ["null", "string"],
+                  "default": null
+                },
+                {
+                  "name": "daysPastDue",
+                  "type": ["null", "int"],
+                  "default": null
+                },
+                {
+                  "name": "lateChargeAssessed",
+                  "type": ["null", "boolean"],
+                  "default": null
+                },
+                {
+                  "name": "lateChargeAmount",
+                  "type": ["null", "double"],
+                  "default": null
+                },
+                {
+                  "name": "breachFlag",
+                  "type": ["null", "boolean"],
+                  "default": null
+                }
+              ]
+            }
+          },
+          {
+            "name": "borrower",
+            "type": {
+              "type": "record",
+              "name": "Borrower",
+              "fields": [
+                {
+                  "name": "borrowerId",
+                  "type": "string"
+                },
+                {
+                  "name": "firstName",
+                  "type": "string"
+                },
+                {
+                  "name": "lastName",
+                  "type": "string"
+                },
+                {
+                  "name": "language",
+                  "type": "string",
+                  "default": "EN"
+                },
+                {
+                  "name": "email",
+                  "type": ["null", "string"],
+                  "default": null
+                },
+                {
+                  "name": "addressLine1",
+                  "type": ["null", "string"],
+                  "default": null
+                },
+                {
+                  "name": "city",
+                  "type": ["null", "string"],
+                  "default": null
+                },
+                {
+                  "name": "state",
+                  "type": ["null", "string"],
+                  "default": null
+                },
+                {
+                  "name": "zip",
+                  "type": ["null", "string"],
+                  "default": null
+                }
+              ]
+            }
+          },
+          {
+            "name": "communication",
+            "type": {
+              "type": "record",
+              "name": "Communication",
+              "fields": [
+                {
+                  "name": "templateCode",
+                  "type": "string"
+                },
+                {
+                  "name": "allowLLMAssist",
+                  "type": "boolean",
+                  "default": false
+                }
+              ]
+            }
+          },
+          {
+            "name": "regulatory",
+            "type": {
+              "type": "record",
+              "name": "Regulatory",
+              "fields": [
+                {
+                  "name": "regulationCodes",
+                  "type": {
+                    "type": "array",
+                    "items": "string"
+                  }
+                }
+              ]
+            }
+          },
+          {
+            "name": "delivery",
+            "type": {
+              "type": "record",
+              "name": "Delivery",
+              "fields": [
+                {
+                  "name": "channels",
+                  "type": {
+                    "type": "array",
+                    "items": "string"
+                  }
+                }
+              ]
+            }
+          },
+          {
+            "name": "audit",
+            "type": {
+              "type": "record",
+              "name": "Audit",
+              "fields": [
+                {
+                  "name": "businessReason",
+                  "type": "string"
+                }
+              ]
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "security",
+      "type": {
+        "type": "record",
+        "name": "Security",
+        "fields": [
+          {
+            "name": "encryptionMethod",
+            "type": "string",
+            "default": "AES-256-GCM"
+          },
+          {
+            "name": "keyId",
+            "type": "string"
+          },
+          {
+            "name": "signature",
+            "type": "string"
+          }
+        ]
+      }
+    }
+  ]
+}

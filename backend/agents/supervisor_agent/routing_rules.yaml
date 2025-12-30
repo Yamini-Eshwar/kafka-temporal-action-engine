@@ -1,0 +1,73 @@
+# Supervisor Agent Routing Rules
+# Rule-based routing (primary, fast path)
+
+# Direct action type to agent mappings
+action_mappings:
+  # Letter actions
+  send_welcome_letter: letter_agent
+  send_letter: letter_agent
+  send_physical_mail: letter_agent
+  send_postcard: letter_agent
+
+  # Email actions
+  send_email: email_agent
+  send_welcome_email: email_agent
+  send_notification_email: email_agent
+  send_transactional_email: email_agent
+
+  # SMS actions
+  send_sms: sms_agent
+  send_otp: sms_agent
+  send_text_message: sms_agent
+
+  # Notification actions
+  send_notification: notification_agent
+  push_notification: notification_agent
+  send_push: notification_agent
+
+# Pattern-based mappings (regex patterns)
+pattern_mappings:
+  ".*_letter$": letter_agent
+  ".*_letter_.*": letter_agent
+  ".*_email$": email_agent
+  ".*_email_.*": email_agent
+  ".*_sms$": sms_agent
+  ".*_sms_.*": sms_agent
+  "notify_.*": notification_agent
+  ".*_notification$": notification_agent
+
+# Agent registry with capabilities and URLs
+agents:
+  letter_agent:
+    url: "http://letter-agent:8000"
+    capabilities:
+      - send_letter
+      - send_welcome_letter
+      - send_physical_mail
+      - send_postcard
+    description: "Handles physical letter sending via postal services"
+
+  email_agent:
+    url: "http://email-agent:8000"
+    capabilities:
+      - send_email
+      - send_welcome_email
+      - send_notification_email
+      - send_transactional_email
+    description: "Handles email communications via email providers"
+
+  sms_agent:
+    url: "http://sms-agent:8000"
+    capabilities:
+      - send_sms
+      - send_otp
+      - send_text_message
+    description: "Handles SMS messaging via telecom providers"
+
+  notification_agent:
+    url: "http://notification-agent:8000"
+    capabilities:
+      - send_notification
+      - push_notification
+      - send_push
+    description: "Handles in-app and push notifications"

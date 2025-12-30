@@ -1,0 +1,11 @@
+# Kafka Consumer Service Requirements
+# Python 3.12+ compatible (December 2025)
+
+# Temporal client
+temporalio==1.8.0
+
+# Shared dependencies
+-r ../shared/requirements.txt
+
+# Avro schema support
+fastavro==1.12.1

@@ -1,0 +1,57 @@
+{
+  "type": "record",
+  "name": "Action",
+  "namespace": "com.liveggage.actions",
+  "doc": "Schema for action messages published to Kafka",
+  "fields": [
+    {
+      "name": "id",
+      "type": "string",
+      "doc": "Unique action identifier (UUID)"
+    },
+    {
+      "name": "action_type",
+      "type": "string",
+      "doc": "Type of action to execute (e.g., send_welcome_letter, send_email)"
+    },
+    {
+      "name": "target_system",
+      "type": "string",
+      "doc": "Target system for action execution (e.g., sendgrid, lob, twilio)"
+    },
+    {
+      "name": "action_data",
+      "type": {
+        "type": "map",
+        "values": "string"
+      },
+      "doc": "Action-specific data as key-value pairs"
+    },
+    {
+      "name": "idempotency_key",
+      "type": "string",
+      "doc": "Unique key for idempotency checks"
+    },
+    {
+      "name": "workflow_id",
+      "type": ["null", "string"],
+      "default": null,
+      "doc": "Temporal workflow ID (populated after workflow starts)"
+    },
+    {
+      "name": "metadata",
+      "type": {
+        "type": "map",
+        "values": "string"
+      },
+      "default": {},
+      "doc": "Additional metadata for the action"
+    },
+    {
+      "name": "timestamp",
+      "type": "long",
+      "logicalType": "timestamp-millis",
+      "doc": "Action creation timestamp in milliseconds"
+    }
+  ]
+}

@@ -1,0 +1,12 @@
+# Supervisor Agent Service Requirements
+# Python 3.13+ compatible (December 2025 - Latest Verified Versions)
+
+# LangChain & LangGraph for AI routing
+langchain==1.2.0  # Latest stable: Production/Stable status
+langchain-core==1.2.1  # Latest
+langchain-openai==1.1.4  # Latest
+langgraph==1.0.5  # Latest: Dec 12, 2025
+openai==1.59.7
+
+# Shared dependencies
+-r ../shared/requirements.txt
